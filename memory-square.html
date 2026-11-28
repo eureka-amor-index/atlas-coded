@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEMORY SQUARE // AFTERWEB</title>
+<meta name="description" content="A quiet public square in Afterweb for saved fragments, lost messages, and memories worth keeping.">
+<meta name="theme-color" content="#07100d">
+<meta property="og:title" content="Memory Square // Afterweb">
+<meta property="og:description" content="A place to pause. A place to leave a small memory.">
+<style>
+:root{--bg:#07100d;--panel:#0b1712;--green:#a5ffb8;--mint:#77e8c2;--muted:#789188;--border:#284336;--cream:#d8e7d7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#193522 0,transparent 52%),var(--bg);color:var(--cream);font:14px/1.7 "Courier New",monospace}
+main{width:min(900px,92vw);margin:auto;padding:24px 0 70px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--border);padding-bottom:15px}
+nav a{color:var(--green);text-decoration:none;border:1px solid var(--border);padding:8px 11px;font-size:11px;letter-spacing:.1em}
+header{text-align:center;padding:55px 12px 32px}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--mint)}
+h1{font-size:clamp(28px,6vw,52px);line-height:1.15;letter-spacing:.1em;margin:14px 0;color:#e5f7e8;text-shadow:0 0 18px #77e8c222}
+.subtitle{color:var(--muted);letter-spacing:.07em}
+.scene{height:280px;position:relative;border:1px solid var(--border);overflow:hidden;background:linear-gradient(180,#0c1a15,#07100d)}
+.moon{position:absolute;width:72px;height:72px;border-radius:50%;background:#c5e9cf;box-shadow:0 0 32px #c5e9cf44;right:14%;top:32px}
+.path{position:absolute;bottom:-90px;left:50%;transform:translateX(-50%);width:75%;height:260px;border:2px solid #355944;border-radius:50%;box-shadow:0 0 18px #a5ffb811}
+.path:after{content:"";position:absolute;inset:28px;border:1px solid #243d2d;border-radius:50%}
+.tree{position:absolute;bottom:50px;width:12px;height:110px;background:#263e2b}
+.tree:before{content:"";position:absolute;left:-32px;top:-52px;width:76px;height:90px;border-radius:50% 45% 60% 50%;background:#244b33;box-shadow:0 0 18px #244b3322}
+.tree.t1{left:17%}.tree.t2{right:19%;height:85px}.tree.t2:before{background:#1a3b29}
+.bench{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);width:100px;height:8px;background:#52674c;box-shadow:0 12px 0 #263b2c}
+.bench:before,.bench:after{content:"";position:absolute;top:8px;width:5px;height:25px;background:#293d2c}.bench:before{left:12px}.bench:after{right:12px}
+.lamp{position:absolute;right:34%;bottom:42px;width:4px;height:108px;background:#536d56}
+.lamp:before{content:"";position:absolute;top:-7px;left:-7px;width:18px;height:12px;background:#b8efbd;box-shadow:0 0 22px #b8efbd88}
+.lamp:after{content:"";position:absolute;top:0;left:-55px;width:115px;height:115px;background:radial-gradient(circle,#b8efbd18,transparent 70%)}
+.caption{text-align:center;color:#90a995;font-size:11px;letter-spacing:.14em;padding:17px 0}
+.panel{border:1px solid var(--border);background:#0b1712;padding:18px;margin:20px 0}
+.panel h2{font-size:16px;color:var(--green);letter-spacing:.1em;margin:0 0 9px}
+.panel p{margin:0;color:#afc3b2}
+form{display:grid;gap:10px;margin-top:12px}
+input,textarea,button{font:inherit;color:var(--cream);background:#07100d;border:1px solid #355441;padding:12px}
+textarea{min-height:100px;resize:vertical}
+button{cursor:pointer;color:var(--green);letter-spacing:.1em}
+button:hover{border-color:var(--green);box-shadow:0 0 12px #a5ffb811}
+.memories{display:grid;gap:10px;margin-top:14px}
+.memory{border:1px solid #284336;background:#08120d;padding:12px}
+.memory .stamp{color:#76a986;font-size:10px;letter-spacing:.12em;margin-bottom:4px}
+.memory p{white-space:pre-wrap;overflow-wrap:anywhere}
+.clear{border-color:#4c3535;color:#c9a3a3;font-size:11px}
+footer{text-align:center;color:#607a68;font-size:11px;padding-top:28px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="transit-authority.html">← AFTERWEB METRO</a><a href="afterweb-building.html">AFTERWEB BUILDING</a></nav>
+<header><div class="kicker">COMMONS / GREEN LINE — STATION 03</div><h1>MEMORY SQUARE</h1><div class="subtitle">A PLACE TO WAIT. A PLACE TO KEEP.</div></header>
+<div class="scene" aria-label="Illustrated quiet square with moonlight, trees, a bench and a lamp"><div class="moon"></div><div class="path"></div><div class="tree t1"></div><div class="tree t2"></div><div class="bench"></div><div class="lamp"></div></div>
+<div class="caption">THE LAMP IS ALWAYS ON. THE BENCH IS NEVER OCCUPIED FOR LONG.</div>
+<section class="panel"><h2>THE SQUARE IS OPEN</h2><p>Somewhere between the signal and the silence, there is a little public place to sit. Leave a fragment here: a sentence, a small victory, a detail you don't want the day to swallow. These notes stay in this browser on this device. They are not sent anywhere.</p></section>
+<section class="panel"><h2>LEAVE A MEMORY</h2><form id="memoryForm"><textarea id="memoryText" maxlength="400" placeholder="A small thing worth keeping..." aria-label="Write a memory (up to 400 characters)" required></textarea><button type="submit">SAVE FRAGMENT LOCALLY</button></form></section>
+<section class="panel"><h2>FRAGMENTS LEFT IN THE SQUARE</h2><div id="memories" class="memories" aria-live="polite"></div><button id="clearMemories" class="clear" type="button" style="margin-top:12px">CLEAR LOCAL FRAGMENTS</button></section>
+<footer>MEMORY SQUARE // AFTERWEB COMMONS · RETURN WHENEVER YOU NEED A MOMENT</footer>
+</main>
+<script>
+(()=>{const KEY="afterweb.memory-square.fragments.v1";const list=document.getElementById("memories"),form=document.getElementById("memoryForm"),field=document.getElementById("memoryText");
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function draw(){list.replaceChildren();const items=read();if(!items.length){const p=document.createElement("p");p.textContent="No fragments yet. The square is quiet.";p.style.color="#789188";list.append(p);return}
+items.slice().reverse().forEach(item=>{const card=document.createElement("article");card.className="memory";const stamp=document.createElement("div");stamp.className="stamp";stamp.textContent=item.date;const note=document.createElement("p");note.textContent=item.text;card.append(stamp,note);list.append(card)})}
+form.addEventListener("submit",e=>{e.preventDefault();const text=field.value.trim();if(!text)return;const items=read();items.push({text,date:new Date().toLocaleString()});try{localStorage.setItem(KEY,JSON.stringify(items));field.value="";draw()}catch(e){alert("Local storage is unavailable. Your fragment could not be saved.")}});
+document.getElementById("clearMemories").addEventListener("click",()=>{if(confirm("Clear all Memory Square fragments saved in this browser?")){try{localStorage.removeItem(KEY)}catch(e){}draw()}});
+draw();
+})();
+</script>
+</body>
+</html>
