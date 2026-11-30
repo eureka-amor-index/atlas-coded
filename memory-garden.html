@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Garden // Afterweb</title>
+<meta name="description" content="A quiet Afterweb sanctuary where memories are planted, not archived.">
+<meta name="theme-color" content="#243521">
+<style>
+:root{--night:#101b19;--moss:#354d35;--leaf:#7d9b4c;--lime:#d7e66a;--gold:#e9c76a;--cream:#f5edcf;--soft:#c8d0a2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--cream);background:radial-gradient(ellipse at 70% 15%,#40553c55,transparent 38%),radial-gradient(ellipse at 20% 80%,#78633a35,transparent 30%),var(--night);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;z-index:2;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")
+a{color:var(--lime)}button{font:inherit;color:inherit;cursor:pointer}
+.hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:5rem 1.5rem;position:relative;background:linear-gradient(180deg,#121d19aa,transparent 85%)}
+.hero:after{content:"";position:absolute;bottom:0;left:0;right:0;height:12rem;background:linear-gradient(transparent,var(--night))}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;font:11px/1.5 monospace;color:var(--lime);opacity:.8}
+h1{font-size:clamp(3rem,9vw,7rem);font-weight:normal;line-height:.95;margin:.7rem 0;text-shadow:0 0 30px #c6d65b22}
+.subtitle{max-width:540px;margin:1.5rem auto;color:#d6d6b7;line-height:1.8;font-style:italic}
+.enter{display:inline-block;margin-top:1.8rem;border:1px solid #d7e66a66;background:#17231d99;padding:.9rem 1.35rem;letter-spacing:.1em;text-transform:uppercase;font:12px monospace;text-decoration:none}
+main{max-width:1120px;margin:0 auto;padding:0 1.2rem 5rem}section{margin:4rem 0}.head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:1px solid #b7c87b2d;padding-bottom:.8rem}h2{font-weight:normal;font-size:clamp(1.6rem,4vw,2.5rem);margin:0}.note{font:11px monospace;letter-spacing:.12em;text-transform:uppercase;color:#b9c28a}
+.field{min-height:370px;position:relative;overflow:hidden;border:1px solid #b7c87b20;border-radius:8px;background:radial-gradient(ellipse at 50% 100%,#43553888,transparent 55%),linear-gradient(180deg,#17251f,#1b2a20 75%,#253526);padding:2rem 1rem 3rem}
+.stones{display:flex;align-items:end;justify-content:center;flex-wrap:wrap;gap:1rem 1.4rem;position:relative;z-index:1}
+.stone{width:118px;min-height:135px;padding:1rem .7rem .8rem;border:1px solid #c3c7a442;border-radius:48% 48% 9% 9%;background:linear-gradient(135deg,#68715a,#343f32 65%,#293229);box-shadow:inset 0 0 18px #17211c88,0 9px 20px #0003;display:flex;flex-direction:column;justify-content:center;text-align:center;transition:transform .3s,filter .3s;cursor:pointer}
+.stone:hover{transform:translateY(-6px) rotate(-2deg);filter:brightness(1.15)}.date{font:10px monospace;color:var(--lime);opacity:.7;margin-bottom:.55rem}.label{font-size:1rem;line-height:1.2}.message{display:none;font-size:.82rem;line-height:1.4;margin-top:.6rem;color:#e7dfb9;font-style:italic}.stone.open{width:170px;min-height:170px}.stone.open .message{display:block}
+.add{display:block;margin:2rem auto 0;border:1px dashed #d7e66a66;background:transparent;color:var(--lime);padding:.8rem 1rem;font:12px monospace;letter-spacing:.08em}.add:hover{background:#d7e66a12}
+.pond{min-height:230px;border-radius:50% / 35%;margin:1rem auto;max-width:800px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 48% 45%,#d7e66a35,#6f994b25 20%,#14271e 65%);border:1px solid #c8d85b27;box-shadow:inset 0 0 50px #0a1612}
+.pond:before,.pond:after{content:"";position:absolute;left:-10%;right:-10%;height:70px;border-top:1px solid #d7e66a30;border-radius:50%;animation:ripple 8s ease-in-out infinite}.pond:before{top:40%}.pond:after{top:58%;animation-delay:-4s}@keyframes ripple{0%,100%{transform:scaleX(.85);opacity:.25}50%{transform:scaleX(1.1);opacity:.65}}
+.lights{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;padding:1.5rem}.lantern{width:34px;height:44px;border-radius:50% 50% 40% 40%;background:#e9c76a;box-shadow:0 0 16px #e9c76a80,0 0 40px #d7e66a35;animation:glow 3s ease-in-out infinite alternate}.lantern:nth-child(2){animation-delay:.8s}.lantern:nth-child(3){animation-delay:1.6s}.lantern:nth-child(4){animation-delay:2.4s}@keyframes glow{from{opacity:.55;box-shadow:0 0 8px #e9c76a55}to{opacity:1;box-shadow:0 0 28px #e9c76a99,0 0 55px #d7e66a35}}.pond-label{position:absolute;bottom:1.4rem;left:0;right:0;text-align:center;font:11px monospace;letter-spacing:.12em;color:#d7e66a99}
+.grove{display:grid;grid-template-columns:1.2fr .8fr;gap:1.3rem}.card{border:1px solid #c8d85b20;border-radius:8px;background:#17241c99;padding:1.5rem}.card p{line-height:1.7;color:#d4d7b8}
+.dodo-box{text-align:center}.dodo{font-size:5rem;display:inline-block;filter:drop-shadow(0 0 14px #d7e66a30);animation:waddle 3.4s ease-in-out infinite;cursor:pointer;user-select:none}@keyframes waddle{0%,100%{transform:translateX(-8px) rotate(-4deg)}50%{transform:translateX(8px) rotate(4deg)}}.dodo:hover{filter:drop-shadow(0 0 20px #d7e66a70}.caption{font:11px monospace;color:var(--lime);letter-spacing:.1em}#dodoMsg{min-height:4.3rem;margin-top:1rem;font-style:italic;color:#e7dfb9;line-height:1.6}
+.party{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.5rem}.party button{border:1px solid #e9c76a44;background:#e9c76a0c;padding:.8rem 1rem;font:12px monospace;color:#e9c76a;letter-spacing:.08em}.party button:hover{background:#e9c76a20}#partyMessage{min-height:1.8rem;color:var(--gold);font-style:italic;text-align:center;margin-top:1rem}
+.quiet{background:linear-gradient(135deg,#1c2a21,#273529);border-radius:8px;padding:2.5rem;text-align:center;border:1px solid #b7c87b22}.quote{font-size:clamp(1.4rem,4vw,2rem);font-style:italic;line-height:1.45;max-width:720px;margin:0 auto 1rem}.quiet small{font:11px monospace;color:#b6c581;letter-spacing:.12em}
+footer{text-align:center;padding:2.5rem 1rem 4rem;color:#9aa67c;font:11px monospace;letter-spacing:.14em}footer .sig{font:italic 1.1rem Georgia;letter-spacing:0;color:#c8d0a2;margin-top:.6rem}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:9;background:#19261f;border:1px solid #d7e66a55;padding:1rem 1.2rem;max-width:90vw;text-align:center;color:var(--cream);box-shadow:0 10px 35px #0007;transition:.4s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.back{position:fixed;top:18px;left:18px;z-index:5;color:#d7e66a;text-decoration:none;border:1px solid #d7e66a55;background:#17231d99;padding:10px 13px;border-radius:14px;font:700 .78rem monospace}
+@media(max-width:700px){.grove{grid-template-columns:1fr}.hero{min-height:78vh}.field{min-height:300px}.stone{width:100px;min-height:120px}.quiet{padding:1.8rem 1rem}}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← BACK TO ATLAS</a>
+<header class="hero"><div><div class="eyebrow">Afterweb · hidden district</div><h1>Memory<br>Garden</h1><p class="subtitle">A place where memories are planted, not archived.<br>Come as you are. Stay as long as you need.</p><a class="enter" href="#garden">enter the garden ↓</a></div></header>
+<main id="garden">
+<section><div class="head"><h2>The Memory Field</h2><span class="note">tap a stone to read</span></div><p style="color:#c8d0a2;line-height:1.7">Some things deserve a place to grow wild. Click a stone to unfold its little inscription.</p><div class="field"><div class="stones" id="stones">
+<article class="stone" tabindex="0"><span class="date">FOREVER / 01</span><span class="label">A warm afternoon</span><span class="message">The light stayed a little longer than expected. Nobody was in a hurry.</span></article>
+<article class="stone" tabindex="0"><span class="date">FOREVER / 02</span><span class="label">The old internet</span><span class="message">A homepage, a pixel star, a song loading one line at a time. It was enough.</span></article>
+<article class="stone" tabindex="0"><span class="date">FOREVER / 03</span><span class="label">Almost, but not</span><span class="message">A thing that never happened can still leave a tender footprint.</span></article>
+<article class="stone" tabindex="0"><span class="date">FOREVER / 04</span><span class="label">Small creature</span><span class="message">Tiny paws, a big personality, and a spot on the couch that was never really yours.</span></article>
+</div><button class="add" id="addStone">+ PLANT A MEMORY</button></div></section>
+<section><div class="head"><h2>The Lantern Pond</h2><span class="note">light travels softly</span></div><p style="color:#c8d0a2;line-height:1.7">Leave a memory anywhere in the garden. Somewhere on the pond, a lantern will wake up.</p><div class="pond"><div class="lights" id="lanterns"><span class="lantern"></span><span class="lantern"></span><span class="lantern"></span><span class="lantern"></span></div><div class="pond-label">the water remembers the light</div></div></section>
+<section class="grove"><div class="card"><h2>The Celebration Clearing</h2><p>Not every remembrance is quiet. Some memories want cake, music, terrible dancing, a picnic that lasts too long, and the feeling of being together one more time.</p><div class="party"><button id="dance">✦ dance a little</button><button id="cake">✦ share imaginary cake</button><button id="story">✦ tell a tiny story</button></div><div id="partyMessage"></div></div>
+<div class="card dodo-box"><div class="eyebrow">unofficial garden guardian</div><div class="dodo" id="dodo" role="button" tabindex="0" aria-label="Click the Dodo three times">🦤</div><div class="caption">DODO.exe · clicks: <span id="clickCount">0</span>/3</div><div id="dodoMsg">The guardian is thinking about dial-up.</div></div></section>
+<section><div class="quiet"><p class="quote">“You are welcome here, whether you came to remember, celebrate, mourn, or simply sit for a while.”</p><small>THE QUIET CORNER · NOTHING REQUIRED</small></div></section>
+</main>
+<footer>AFTERWEB · MEMORY GARDEN · DISTRICT UNKNOWN<div class="sig">Some things are still here, even when you can't see them.</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const toast=document.getElementById('toast');let toastTimer;
+function showToast(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),4000)}
+function wireStone(s){s.addEventListener('click',()=>s.classList.toggle('open'));s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.classList.toggle('open')}})}
+document.querySelectorAll('.stone').forEach(wireStone);
+document.getElementById('addStone').addEventListener('click',()=>{const title=prompt('What are we planting today? (a title, a name, a tiny memory)');if(!title||!title.trim())return;const memory=prompt('Leave a few words with it. They can be as small as you like.')||'A memory, planted gently.';const n=document.querySelectorAll('.stone').length+1;const article=document.createElement('article');article.className='stone';article.tabIndex=0;const d=document.createElement('span');d.className='date';d.textContent='FOREVER / '+String(n).padStart(2,'0');const l=document.createElement('span');l.className='label';l.textContent=title.trim();const m=document.createElement('span');m.className='message';m.textContent=memory;article.append(d,l,m);wireStone(article);document.getElementById('stones').appendChild(article);const light=document.createElement('span');light.className='lantern';document.getElementById('lanterns').appendChild(light);showToast('A memory was planted. A lantern has awakened. ✦')});
+function modemSound(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)(),now=ctx.currentTime;[[900,.09],[1200,.08],[700,.11],[1500,.18],[2100,.3],[1100,.09],[1850,.12],[900,.08],[2400,.25]].forEach((t,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=t[0];g.gain.setValueAtTime(.0001,now+i*.11);g.gain.exponentialRampToValueAtTime(.055,now+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,now+i*.11+t[1]);o.connect(g);g.connect(ctx.destination);o.start(now+i*.11);o.stop(now+i*.11+t[1])});setTimeout(()=>ctx.close(),1800)}catch(e){}}
+let clicks=0;const dodo=document.getElementById('dodo');function clickDodo(){clicks++;document.getElementById('clickCount').textContent=clicks;const m=['Krrr…','Piiiiii…','TCHK TCHK…'];document.getElementById('dodoMsg').textContent=m[Math.min(clicks-1,2)];if(clicks===3){modemSound();clicks=0;document.getElementById('clickCount').textContent='0';showToast('CONNECTION FAILED. MEMORY CONNECTION ESTABLISHED. Some things are still here, even when you can’t see them.');document.getElementById('dodoMsg').textContent='KRRRR—PIIIII—tchk tchk tchk! (connection failed / memory found)'}}
+dodo.addEventListener('click',clickDodo);dodo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clickDodo()}});
+const party={dance:'The garden is now dancing. The dodo is doing something that may be dancing.',cake:'Imaginary cake has been distributed. No memory left without frosting.',story:'Once, a little thing thought it had disappeared. Then someone remembered it, and it bloomed again.'};
+document.getElementById('dance').onclick=()=>showToast(party.dance);document.getElementById('cake').onclick=()=>showToast(party.cake);document.getElementById('story').onclick=()=>showToast(party.story);
+</script>
+</body>
+</html>
