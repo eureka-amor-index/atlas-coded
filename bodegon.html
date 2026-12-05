@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b12">
+  <title>BODEGÓN.EXE // Afterweb</title>
+  <meta name="description" content="Un bodegón perdido en el Afterweb. La puerta está abierta; la mesa está esperando.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BODEGÓN.EXE // Afterweb">
+  <meta property="og:description" content="Un bodegón perdido en el Afterweb. La mesa está esperando.">
+  <meta property="og:url" content="https://atlas-coded.net/bodegon.html">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root {
+      --night: #100b12;
+      --wine: #351523;
+      --pink: #ff83c8;
+      --gold: #ffd58a;
+      --cream: #f6e7ce;
+      --muted: #b9a4ae;
+      --green: #a5ffb8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--cream);
+      background: radial-gradient(ellipse at 50% 20%, #49213b 0, transparent 48%), var(--night);
+      font: 14px/1.7 "Courier New", monospace;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .16;
+      background: repeating-linear-gradient(0deg, transparent 0 3px, #fff 4px, transparent 5px);
+      z-index: 5;
+    }
+    .page { min-height: 100vh; display: grid; place-items: center; padding: 28px 16px; }
+    .sign {
+      text-align: center; color: var(--gold); letter-spacing: .22em; font-size: .72rem;
+      text-shadow: 0 0 14px #ffb85c66; margin-bottom: 20px;
+    }
+    .restaurant {
+      width: min(760px, 100%); border: 1px solid #81516a;
+      background: linear-gradient(145deg, #24121f, #120d14 65%);
+      box-shadow: 0 0 50px #ff83c81c, inset 0 0 40px #0008;
+      padding: clamp(22px, 5vw, 48px); text-align: center;
+    }
+    h1 { margin: 0; color: var(--gold); font-size: clamp(2rem, 8vw, 4.5rem); line-height: 1.1; letter-spacing: .12em; text-shadow: 0 0 22px #ffb85c55; }
+    .subtitle { color: var(--muted); letter-spacing: .12em; font-size: .72rem; margin: 12px 0 28px; }
+    .room { min-height: 230px; border: 1px solid #70465b; position: relative; overflow: hidden; display: grid; place-items: center; padding: 25px; background: linear-gradient(#211421, #100d12); }
+    .room::before { content: ""; position: absolute; inset: 0; opacity: .3; background: repeating-linear-gradient(90deg, transparent 0 54px, #d6a56a 55px 57px); }
+    .room-content { position: relative; z-index: 1; max-width: 480px; }
+    .lamp { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 16px; background: #ffd58a22; box-shadow: 0 0 45px 20px #ffd58a20; border: 1px solid #ffd58a77; }
+    .room p { color: var(--muted); margin: 8px 0; }
+    .welcome-overlay {
+      position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+      padding: 22px; background: radial-gradient(ellipse at 50% 42%, #4b2444 0, #160e19 55%, #09070b 100%);
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+    .welcome-overlay.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+    .welcome-card {
+      width: min(560px, 100%); padding: clamp(28px, 7vw, 58px) 22px;
+      text-align: center; border: 1px solid #b66d94;
+      background: linear-gradient(155deg, #2b1728, #100b13 72%);
+      box-shadow: 0 0 60px #ff83c833, inset 0 0 35px #0008;
+    }
+    .eyebrow { color: var(--pink); font-size: .68rem; letter-spacing: .28em; margin-bottom: 18px; }
+    .welcome-card h2 { margin: 0; color: var(--gold); font-size: clamp(2rem, 9vw, 4.3rem); line-height: 1.05; letter-spacing: .08em; text-shadow: 0 0 24px #ffb85c66; }
+    .welcome-card p { color: #d7c1ce; margin: 20px auto 28px; max-width: 390px; }
+    .enter-button {
+      border: 1px solid var(--gold); background: #3a1e2c; color: var(--gold);
+      padding: 13px 22px; font: inherit; letter-spacing: .15em; cursor: pointer;
+      box-shadow: 0 0 20px #ffd58a22; transition: .2s ease;
+    }
+    .enter-button:hover, .enter-button:focus-visible { outline: none; background: #5a2b42; box-shadow: 0 0 28px #ffd58a55; transform: translateY(-2px); }
+    .door-mark { color: #9e718b; font-size: .65rem; letter-spacing: .2em; margin-top: 22px; }
+    .status { color: var(--green); font-size: .65rem; letter-spacing: .16em; margin-top: 24px; }
+    footer { color: #806b79; font-size: .65rem; margin-top: 24px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div>
+      <div class="sign">AFTERWEB DISTRICT // OPEN LATE</div>
+      <section class="restaurant" aria-label="Bodegón Afterweb">
+        <h1>BODEGÓN.EXE</h1>
+        <div class="subtitle">TENEDOR LIBRE · MEMORIAS CASERAS · SEÑAL ABIERTA</div>
+        <div class="room">
+          <div class="room-content">
+            <div class="lamp" aria-hidden="true"></div>
+            <p>La puerta ya está abierta.</p>
+            <p>Hay una mesa esperando y alguien dejó la luz prendida.</p>
+            <div class="status">ESTADO: EN SERVICIO</div>
+          </div>
+        </div>
+        <footer>UN LUGAR PARA QUIENES LLEGAN DE OTROS LADOS.</footer>
+      </section>
+    </div>
+  </main>
+
+  <section class="welcome-overlay" id="welcomeOverlay" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="eyebrow">AFTERWEB BUILDING PRESENTA</div>
+      <h2 id="welcomeTitle">BIENVENIDES</h2>
+      <p>Pasen, pasen. Hay lugar en la mesa. El bodegón estaba esperando que llegaran.</p>
+      <button class="enter-button" id="enterBodegon" type="button">[ ENTRAR AL BODEGÓN ]</button>
+      <div class="door-mark">PUERTA PRINCIPAL // B-01</div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const overlay = document.getElementById("welcomeOverlay");
+      const enter = document.getElementById("enterBodegon");
+      if (!overlay || !enter) return;
+      enter.addEventListener("click", () => {
+        overlay.classList.add("is-leaving");
+        window.setTimeout(() => overlay.remove(), 700);
+      });
+    })();
+  </script>
+</body>
+</html>
