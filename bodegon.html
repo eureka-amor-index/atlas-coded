@@ -61,12 +61,35 @@
       text-align: center; border: 1px solid #b66d94;
       background: linear-gradient(155deg, #2b1728, #100b13 72%);
       box-shadow: 0 0 60px #ff83c833, inset 0 0 35px #0008;
+      position: relative; overflow: hidden;
     }
     .eyebrow { color: var(--pink); font-size: .68rem; letter-spacing: .28em; margin-bottom: 18px; }
     .welcome-card h2 { margin: 0; color: var(--gold); font-size: clamp(2rem, 9vw, 4.3rem); line-height: 1.05; letter-spacing: .08em; text-shadow: 0 0 24px #ffb85c66; }
     .welcome-card p { color: #d7c1ce; margin: 20px auto 28px; max-width: 390px; }
+    .door-panel {
+      position: absolute; z-index: 2; top: 0; bottom: 0; width: 50%;
+      background: linear-gradient(90deg, #321526, #6b3153 48%, #321526);
+      border: 2px solid #d18bad; box-shadow: inset 0 0 24px #120812, 0 0 18px #ff83c833;
+      transition: transform 1s cubic-bezier(.7,0,.2,1);
+      pointer-events: none;
+    }
+    .door-panel::before {
+      content: ""; position: absolute; inset: 12px;
+      border: 1px solid #e9b3d0aa; box-shadow: inset 0 0 18px #ff83c822;
+    }
+    .door-panel::after {
+      content: "✦"; position: absolute; top: 50%; color: var(--gold);
+      font-size: 1.2rem; text-shadow: 0 0 12px var(--gold);
+    }
+    .door-left { left: 0; transform-origin: left center; }
+    .door-right { right: 0; transform-origin: right center; }
+    .door-left::after { right: 12px; }
+    .door-right::after { left: 12px; }
+    .welcome-overlay.is-opening .door-left { transform: perspective(700px) rotateY(-105deg); }
+    .welcome-overlay.is-opening .door-right { transform: perspective(700px) rotateY(105deg); }
+    .welcome-overlay.is-opening .welcome-card { box-shadow: 0 0 90px #ff83c877; }
     .enter-button {
-      border: 1px solid var(--gold); background: #3a1e2c; color: var(--gold);
+      position: relative; z-index: 3; border: 1px solid var(--gold); background: #3a1e2c; color: var(--gold);
       padding: 13px 22px; font: inherit; letter-spacing: .15em; cursor: pointer;
       box-shadow: 0 0 20px #ffd58a22; transition: .2s ease;
     }
@@ -99,6 +122,8 @@
 
   <section class="welcome-overlay" id="welcomeOverlay" aria-labelledby="welcomeTitle">
     <div class="welcome-card">
+      <span class="door-panel door-left" aria-hidden="true"></span>
+      <span class="door-panel door-right" aria-hidden="true"></span>
       <div class="eyebrow">AFTERWEB BUILDING PRESENTA</div>
       <h2 id="welcomeTitle">BIENVENIDES</h2>
       <p>Pasen, pasen. Hay lugar en la mesa. El bodegón estaba esperando que llegaran.</p>
@@ -113,8 +138,9 @@
       const enter = document.getElementById("enterBodegon");
       if (!overlay || !enter) return;
       enter.addEventListener("click", () => {
-        overlay.classList.add("is-leaving");
-        window.setTimeout(() => overlay.remove(), 700);
+        overlay.classList.add("is-opening");
+        window.setTimeout(() => overlay.classList.add("is-leaving"), 850);
+        window.setTimeout(() => overlay.remove(), 1550);
       });
     })();
   </script>
