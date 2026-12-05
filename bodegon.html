@@ -133,6 +133,59 @@
     .player{position:absolute;z-index:8;left:50%;top:88%;width:30px;height:44px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(3px 4px #35251f66);image-rendering:pixelated;transition:left .09s linear,top .09s linear}.player-hair{position:absolute;top:1px;left:5px;width:20px;height:9px;background:#493027;box-shadow:-3px 5px #493027,20px 5px #493027}.player-face{position:absolute;top:8px;left:7px;width:16px;height:13px;background:#f2c49b;color:#30251f;font-size:7px;text-align:center}.player-body{position:absolute;top:21px;left:4px;width:22px;height:13px;background:#ff829d;border-left:4px solid #bd6571;border-right:4px solid #bd6571}.player-legs{position:absolute;top:34px;left:6px;width:18px;height:9px;border-left:5px solid #493027;border-right:5px solid #493027}
     .game-hud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;color:#ffe9c8;font-size:.75rem}.game-controls{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:10px}.game-controls button,.action-button{border:1px solid #a77b69;background:#30212c;color:var(--cream);padding:8px 12px;font:inherit;cursor:pointer}.game-controls button{min-width:42px;min-height:38px;font-size:1rem;touch-action:manipulation}.game-controls button:hover,.action-button:hover{background:#59374b;border-color:var(--gold)}.speech-box{min-height:45px;padding:10px;margin-top:10px;border:1px dashed #9d7890;color:#ffe4b8;font-size:.82rem}.service-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.room-footer{color:#d7bdc8;font-size:.75rem;margin-top:14px}@media(max-width:520px){.world{min-height:300px;aspect-ratio:1.15/1}.counter{width:40%}.game-table{min-width:58px}.player{transform:translate(-50%,-50%) scale(.9)}}
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+
+    /* BODEGÓN ROOM — independent layout, not the café shell */
+    html,body{min-height:100%;background:#160f13}
+    .page{display:block;min-height:100vh;padding:0;background:radial-gradient(ellipse at 50% 0,#5b3540 0,transparent 52%),#160f13}
+    .page>div{width:100%;min-height:100vh}
+    .sign{margin:0;padding:13px 10px;background:#24171d;border-bottom:2px solid #76503f;font-size:.68rem}
+    .restaurant{width:100%;min-height:calc(100vh - 42px);margin:0;padding:clamp(12px,2vw,26px);border:0;background:linear-gradient(180deg,#47303a,#20171d 45%,#160f13);box-shadow:none;text-align:center}
+    .restaurant h1{font-size:clamp(1.8rem,4vw,3.3rem);letter-spacing:.15em}
+    .subtitle{margin:8px 0 14px;font-size:.7rem}
+    .room{display:block;width:100%;min-height:calc(100vh - 155px);padding:clamp(8px,1.5vw,20px);border:1px solid #8d6370;background:linear-gradient(180deg,#35232b,#1b141a);box-shadow:inset 0 0 45px #0009}
+    .room-content{width:100%;max-width:none}
+    .arrival-message{margin:0 auto 8px}
+    .bodegon-intro{margin:0 auto 10px}
+    .game-grid{width:100%;max-width:none;margin:0 auto}
+    .game-panel{padding:clamp(8px,1.2vw,16px);background:#17101899}
+    .game-panel h3{text-align:left}
+    .world-frame{width:100%;border:5px solid #493027;box-shadow:0 8px 0 #100b0d,inset 0 0 0 3px #f0d5a6}
+    .world{width:100%;height:clamp(520px,68vh,850px);min-height:520px;aspect-ratio:auto;background-color:#b58b68;background-image:repeating-linear-gradient(0deg,transparent 0 47px,#8d634e 48px 50px),repeating-linear-gradient(90deg,#c9a47d 0 47px,#a77d5d 48px 50px);background-size:50px 50px}
+    .world-wall{height:26%;background:linear-gradient(180deg,#29483d,#3c5948 80%,#6e4935);border-bottom:18px solid #754632;box-shadow:inset 0 -5px #d6a16c}
+    .wall-sign{position:absolute;top:7%;left:50%;transform:translateX(-50%);padding:7px 16px;background:#241923;border:3px solid #e6b56d;color:#f5cc82;box-shadow:0 0 14px #f5cc8255;font-size:clamp(10px,1.5vw,18px);font-weight:bold;letter-spacing:.16em;white-space:nowrap}
+    .wall-sign span{font-size:.65em;color:#f0d7bd}
+    .wall-decor{position:absolute;top:8%;display:grid;place-items:center;width:58px;height:58px;background:#e7d2aa;border:6px solid #704632;color:#69402e;font-size:25px;box-shadow:3px 4px #1b1210}
+    .wall-decor small{font-size:7px}.decor-clock{left:5%;border-radius:50%}.decor-picture{left:20%;transform:rotate(-3deg)}.decor-fan{right:7%;background:#315044;color:#f5cc82;border-color:#79513b;border-radius:50%}
+    .buffet{position:absolute;z-index:4;left:13%;right:13%;top:25%;height:18%;min-height:104px;background:#70432f;border:5px solid #3c251e;box-shadow:inset 0 7px #d9a66e,0 9px #35221c}
+    .buffet-label{position:absolute;left:0;right:0;top:-25px;text-align:center;color:#ffe1a8;font-size:clamp(8px,1.1vw,12px);font-weight:bold;letter-spacing:.15em;text-shadow:1px 2px #24151a}
+    .buffet-top{position:absolute;inset:13px 10px 16px;display:flex;align-items:center;justify-content:space-around;gap:5px;background:#d1a477;border:3px solid #4b2d22;box-shadow:inset 0 4px #f0c994}
+    .food{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;flex:1;height:85%;padding:4px 2px;background:#f1dfbf;border:2px solid #82523b;color:#513427;font:inherit;cursor:pointer;box-shadow:0 3px #4d3024}
+    .food:hover,.food:focus-visible{outline:2px solid #ffe4a4;transform:translateY(-4px)}
+    .food{font-size:clamp(19px,3vw,34px)}.food small{font-size:clamp(6px,.8vw,9px);font-weight:bold;letter-spacing:.03em}
+    .buffet-front{position:absolute;left:-5px;right:-5px;bottom:-20px;height:18px;background:repeating-linear-gradient(90deg,#754632 0 48px,#9d6948 49px 52px);border:3px solid #3c251e}
+    .robi-station{position:absolute;z-index:5;right:2%;top:27%;width:9%;height:16%;min-width:68px}
+    .robi{position:absolute;top:-36px;left:50%;transform:translateX(-50%);font-size:clamp(25px,3vw,40px);filter:drop-shadow(2px 3px #24151b88)}
+    .robi-counter{position:absolute;inset:0;background:#754632;border:4px solid #493027;box-shadow:inset 0 6px #d5a16c,0 6px #39261f;color:#ffe9c8;display:flex;align-items:center;justify-content:center;gap:6px;font-size:8px}
+    .robi-counter b{font-size:20px}
+    .dining-table{position:absolute;z-index:3;width:17%;height:10%;min-width:100px;background:#8d593c;border:6px solid #543323;box-shadow:inset 0 5px #d9a56d,0 9px #42291f}
+    .dining-table:before{content:"";position:absolute;left:10%;right:10%;bottom:-22px;height:20px;border-left:8px solid #543323;border-right:8px solid #543323;z-index:-1}
+    .table-number{position:absolute;top:-18px;left:4px;color:#ffe6b7;font-size:8px}
+    .table-topper{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(18px,2.5vw,28px)}
+    .table-one{left:12%;top:58%}.table-two{left:42%;top:70%}.table-three{right:10%;top:57%}.table-four{left:22%;top:80%;width:15%;height:8%}
+    .player{z-index:8;top:91%;transition:left .08s linear,top .08s linear}
+    .carried-plate{position:absolute;top:-16px;left:17px;font-size:18px;filter:drop-shadow(1px 2px #332)}
+    .game-hud{justify-content:space-between;color:#ffe5bd;font-size:clamp(9px,.9vw,12px)}
+    .game-controls{flex-wrap:wrap}.game-controls button{min-height:42px}
+    #interactButton{padding-inline:16px;color:#f5cc82;border-color:#d5a16c}
+    .food-picker{margin-top:10px;padding:10px;border:1px solid #a77b69;background:#261a20;color:#f5cc82;text-align:left}
+    .food-picker>span{font-size:.75rem;font-weight:bold;letter-spacing:.12em}
+    .food-options{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+    .food-options button{border:1px solid #9c715d;background:#3a2730;color:#fff1dc;padding:7px 10px;font:inherit;cursor:pointer}
+    .food-options button:hover{background:#68404c}
+    .speech-box{background:#1a1118;color:#ffe4b8}
+    .room-footer{margin:10px auto}
+    @media(max-width:650px){.restaurant{padding:8px}.room{min-height:calc(100vh - 130px);padding:5px}.world{height:600px;min-height:600px;background-size:38px 38px}.buffet{left:7%;right:7%;top:27%;height:15%}.buffet-top{inset:12px 5px 14px;gap:2px}.food{font-size:19px;padding:2px 0}.food small{font-size:5px}.robi-station{right:1%;top:44%;width:15%;height:12%}.dining-table{min-width:70px;width:22%}.table-one{left:7%;top:62%}.table-two{left:39%;top:74%}.table-three{right:4%;top:61%}.table-four{left:19%;top:84%}.wall-decor{width:38px;height:38px;font-size:16px;border-width:4px}.decor-picture{left:19%}.wall-sign{top:9%;font-size:9px}.game-hud{gap:5px}.player{top:92%}}
+
   </style>
 </head>
 <body>
@@ -146,16 +199,33 @@
           <div class="room-content">
             <p class="arrival-message" id="arrivalMessage" hidden>¡Bienvenides! Ya están adentro. Tómense su tiempo, la casa es nuestra.</p>
             <p class="bodegon-intro">Elegí una mesa, pedí algo rico y quedate todo el tiempo que quieras.</p>
-            <div class="rainbow-line" aria-label="Línea arcoíris"></div>
             <div class="game-grid"><section class="game-panel">
-              <h3>🍽️ EL SALÓN // MOVETE POR EL BODEGÓN</h3><div class="world-frame"><div class="world" id="bodegonWorld" aria-label="Salón pixel art. Mové a Atlas con las flechas y acercate a las mesas.">
-                <div class="world-wall"></div><div class="world-sign">BODEGÓN.EXE</div><div class="wall-poster-game">MENÚ DEL DÍA<br>ÑOQUIS ♡</div>
-                <div class="counter"><div class="register" aria-label="Caja registradora"></div><div class="robi" aria-label="Robi detrás del mostrador">🤖</div><div class="counter-front-game"></div><div class="counter-label-game">CAJA // ROBI</div></div>
-                <div class="game-table table-one"></div><div class="chair chair-a"></div><div class="game-table table-two"></div><div class="chair chair-b"></div><div class="game-table table-three"></div><div class="chair chair-c"></div>
-                <div class="player" id="atlasPlayer" aria-label="Atlas, personaje jugador"><div class="player-hair"></div><div class="player-face">▪ ▪</div><div class="player-body"></div><div class="player-legs"></div></div>
-              </div></div><div class="game-hud"><span id="playerCoords">ATLAS // 50, 88</span><span>FLECHAS / WASD PARA MOVERTE</span></div>
-              <div class="game-controls" aria-label="Controles táctiles"><button type="button" data-move="ArrowLeft" aria-label="Izquierda">←</button><button type="button" data-move="ArrowUp" aria-label="Arriba">↑</button><button type="button" data-move="ArrowDown" aria-label="Abajo">↓</button><button type="button" data-move="ArrowRight" aria-label="Derecha">→</button></div>
-              <div class="speech-box" id="worldMessage" aria-live="polite">Atlas llegó al bodegón. Explorá el salón; acercate al mostrador para saludar a Robi.</div>
+              <h3>🍽️ EL SALÓN // TENEDOR LIBRE DEL AFTERWEB</h3>
+              <div class="world-frame"><div class="world" id="bodegonWorld" aria-label="Salón del bodegón. Mové a Atlas con las flechas o WASD. Acercate al buffet para servirte y luego elegí una mesa.">
+                <div class="world-wall"></div>
+                <div class="wall-sign">BODEGÓN DE LA ESQUINA <span>· DESDE SIEMPRE</span></div>
+                <div class="wall-decor decor-clock">◷<small>23:48</small></div><div class="wall-decor decor-picture">★<small>LA CASA</small></div><div class="wall-decor decor-fan">✺</div>
+                <div class="buffet" id="buffet"><div class="buffet-label">BUFFET LIBRE // SERVITE A GUSTO</div><div class="buffet-top">
+                  <button class="food" type="button" data-food="🍝 Ñoquis" aria-label="Servirse ñoquis">🍝<small>ÑOQUIS</small></button>
+                  <button class="food" type="button" data-food="🥩 Milanesa" aria-label="Servirse milanesa">🥩<small>MILA</small></button>
+                  <button class="food" type="button" data-food="🥟 Empanadas" aria-label="Servirse empanadas">🥟<small>EMPANADAS</small></button>
+                  <button class="food" type="button" data-food="🍕 Pizza" aria-label="Servirse pizza">🍕<small>PIZZA</small></button>
+                  <button class="food" type="button" data-food="🥔 Tortilla" aria-label="Servirse tortilla">🥔<small>TORTILLA</small></button>
+                  <button class="food" type="button" data-food="🍮 Flan" aria-label="Servirse flan">🍮<small>FLAN</small></button>
+                </div><div class="buffet-front"></div></div>
+                <div class="robi-station"><div class="robi" aria-label="Robi, el mozo robot">🤖</div><div class="robi-counter"><span>CAJA // ROBI</span><b>▣</b></div></div>
+                <div class="dining-table table-one"><span class="table-number">01</span><div class="table-topper" id="plateOne"></div></div>
+                <div class="dining-table table-two"><span class="table-number">02</span><div class="table-topper" id="plateTwo"></div></div>
+                <div class="dining-table table-three"><span class="table-number">03</span><div class="table-topper" id="plateThree"></div></div>
+                <div class="dining-table table-four"><span class="table-number">04</span><div class="table-topper" id="plateFour"></div></div>
+                <div class="player" id="atlasPlayer" aria-label="Atlas, personaje jugador"><div class="player-hair"></div><div class="player-face">▪ ▪</div><div class="player-body"></div><div class="player-legs"></div><div class="carried-plate" id="carriedPlate" hidden>🍽️</div></div>
+              </div></div>
+              <div class="game-hud"><span id="playerCoords">ATLAS // 50, 88</span><span id="inventory">BANDEJA // VACÍA</span><span>FLECHAS / WASD · E PARA INTERACTUAR</span></div>
+              <div class="game-controls" aria-label="Controles táctiles"><button type="button" data-move="ArrowLeft" aria-label="Izquierda">←</button><button type="button" data-move="ArrowUp" aria-label="Arriba">↑</button><button type="button" data-move="ArrowDown" aria-label="Abajo">↓</button><button type="button" data-move="ArrowRight" aria-label="Derecha">→</button><button type="button" id="interactButton">E · INTERACTUAR</button></div>
+              <div class="food-picker" id="foodPicker" hidden><span>¿QUÉ TE SERVÍS?</span><div class="food-options">
+                <button type="button" data-pick="🍝 Ñoquis">🍝 Ñoquis</button><button type="button" data-pick="🥩 Milanesa">🥩 Milanesa</button><button type="button" data-pick="🥟 Empanadas">🥟 Empanadas</button><button type="button" data-pick="🍕 Pizza">🍕 Pizza</button><button type="button" data-pick="🥔 Tortilla">🥔 Tortilla</button><button type="button" data-pick="🍮 Flan">🍮 Flan</button>
+              </div></div>
+              <div class="speech-box" id="worldMessage" aria-live="polite">¡Bienvenide! El buffet está servido. Acercate a la mesa larga del fondo y presioná E para elegir tu plato.</div>
             </section></div>
             <div class="room-footer">🏳️‍🌈 UN BODEGÓN PARA TODES // ESTADO: EN SERVICIO</div>
           </div>
@@ -181,21 +251,38 @@
     (() => {
       const overlay=document.getElementById("welcomeOverlay"), enter=document.getElementById("enterBodegon");
       if(overlay&&enter) enter.addEventListener("click",()=>{enter.disabled=true;enter.textContent="[ ABRIENDO LAS PUERTAS... ]";overlay.classList.add("is-opening");setTimeout(()=>{const arrival=document.getElementById("arrivalMessage");if(arrival)arrival.hidden=false;overlay.classList.add("is-leaving");},1200);setTimeout(()=>overlay.remove(),1900);});
-      const world=document.getElementById("bodegonWorld"),player=document.getElementById("atlasPlayer"),message=document.getElementById("worldMessage"),coords=document.getElementById("playerCoords");
+      const world=document.getElementById("bodegonWorld"),player=document.getElementById("atlasPlayer"),message=document.getElementById("worldMessage"),coords=document.getElementById("playerCoords"),inventory=document.getElementById("inventory"),carried=document.getElementById("carriedPlate"),picker=document.getElementById("foodPicker");
       if(!world||!player)return;
-      let x=50,y=88;const step=2.8;
-      const keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
-      const obstacles=[{left:62,right:99,top:17,bottom:48},{left:7,right:27,top:49,bottom:67},{left:39,right:61,top:65,bottom:83},{left:71,right:94,top:50,bottom:68}];
-      function inside(px,py,r,pad=4){return px>r.left-pad&&px<r.right+pad&&py>r.top-pad&&py<r.bottom+pad;}
-      function draw(){player.style.left=x+"%";player.style.top=y+"%";coords.textContent="ATLAS // "+Math.round(x)+", "+Math.round(y);
-        if(inside(x,y,obstacles[0],10))message.textContent="🤖 Robi: ¡Hola! Bienvenide al Bodegón.exe. Acercate y presioná E para charlar.";
-        else if(obstacles.slice(1).some(r=>inside(x,y,r,8)))message.textContent="🪑 Una mesa del salón. Un lugarcito para quedarse sin apuro.";
-        else message.textContent="Explorá el bodegón con las flechas o WASD. Acercate a Robi para hablar.";}
-      function move(key){const d=keys[key];if(!d)return;const nx=Math.max(5,Math.min(95,x+d[0]*step)),ny=Math.max(12,Math.min(94,y+d[1]*step));if(!obstacles.some(r=>inside(nx,ny,r,3))){x=nx;y=ny;draw();}}
-      document.addEventListener("keydown",event=>{if(event.target.matches("input,textarea,select,button"))return;const k=keys[event.key]?event.key:event.key.toLowerCase();if(keys[k]){event.preventDefault();move(k);}if(event.key.toLowerCase()==="e"&&!event.repeat){message.textContent=inside(x,y,obstacles[0],12)?"🤖 Robi: ¡Qué alegría verte! La caja está lista y la cocina también. Elegí una mesa y sentite como en casa.":"Todavía estás lejos del mostrador. Acercate a Robi para charlar."; }});
+      let x=50,y=92,food=null,servedTable=null;
+      const step=2.5,keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+      const tables=[{id:"plateOne",x:20,y:63},{id:"plateTwo",x:50,y:75},{id:"plateThree",x:82,y:62},{id:"plateFour",x:29,y:87}];
+      const near=(tx,ty,range=13)=>Math.hypot(x-tx,y-ty)<range;
+      function draw(){player.style.left=x+"%";player.style.top=y+"%";coords.textContent="ATLAS // "+Math.round(x)+", "+Math.round(y);inventory.textContent=food?"BANDEJA // "+food:"BANDEJA // VACÍA";carried.hidden=!food;}
+      function say(text){message.textContent=text;}
+      function interact(){
+        if(near(50,45,18)){
+          if(food){say("🤖 Robi: ¡Esa bandeja se ve espectacular! Buscate una mesa libre para disfrutarla.");return;}
+          picker.hidden=false;say("🍽️ Buffet libre. Elegí qué querés poner en tu plato.");return;
+        }
+        const table=tables.find(t=>near(t.x,t.y,13));
+        if(table){
+          const target=document.getElementById(table.id);
+          if(!food){if(target.textContent.trim()){say("😋 Ya disfrutaste este plato. ¡Podés volver al buffet por más!");}else say("🪑 Mesa "+table.id.slice(-3)+": está lista para recibir tu plato. Primero pasá por el buffet.");return;}
+          if(target.textContent.trim()){say("Esta mesa ya tiene un plato. Probá con otra mesa libre.");return;}
+          target.textContent=food;servedTable=table;food=null;draw();say("🍽️ Dejaste tu plato en la mesa. Presioná E otra vez para sentarte y comer.");return;
+        }
+        if(servedTable&&near(servedTable.x,servedTable.y,15)){const target=document.getElementById(servedTable.id);say("💗 Ñam, ñam. Un buen plato de bodegón y tiempo para disfrutarlo. ¡Buen provecho!");target.textContent="✨";servedTable=null;return;}
+        if(near(91,42,16)){say("🤖 Robi: ¡Buenas! El buffet está al fondo, contra la pared. Servite todo lo que quieras.");return;}
+        picker.hidden=true;say("Explorá el salón. El buffet está contra la pared del fondo; acercate y presioná E para servirte.");
+      }
+      function move(key){const d=keys[key];if(!d)return;const nx=Math.max(4,Math.min(96,x+d[0]*step)),ny=Math.max(45,Math.min(96,y+d[1]*step));x=nx;y=ny;draw();if(near(50,45,18))say(food?"Tenés tu plato. Elegí una mesa libre.":"Estás frente al buffet. Presioná E para elegir tu comida.");}
+      document.addEventListener("keydown",event=>{if(event.target.matches("input,textarea,select,button"))return;const k=keys[event.key]?event.key:event.key.toLowerCase();if(keys[k]){event.preventDefault();move(k);}if(event.key.toLowerCase()==="e"&&!event.repeat){event.preventDefault();interact();}});
       document.querySelectorAll("[data-move]").forEach(button=>button.addEventListener("click",()=>move(button.dataset.move)));
+      document.getElementById("interactButton")?.addEventListener("click",interact);
+      document.querySelectorAll("[data-pick]").forEach(button=>button.addEventListener("click",()=>{if(food){say("Ya tenés un plato en las manos. Lleválo a una mesa antes de volver al buffet.");return;}food=button.dataset.pick;picker.hidden=true;draw();say("🥘 Te serviste "+food+". Ahora caminá hasta una mesa vacía y presioná E para dejar el plato.");}));
+      document.querySelectorAll("[data-food]").forEach(button=>button.addEventListener("click",()=>{if(!near(50,45,22)){say("Acercate al buffet para servirte.");return;}picker.hidden=false;say("Elegí "+button.dataset.food+" o cualquier otra cosa del buffet.");}));
       draw();
     })();
-  </script>
+  </script>t>
 </body>
 </html>
