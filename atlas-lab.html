@@ -93,7 +93,7 @@ footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display
 <a class="destination" href="laundry-haunt.html"><strong>Laundry Haunt</strong><span>ODD SIGNALS ↗</span></a>
 <a class="destination" href="memory-garden.html"><strong>Memory Garden</strong><span>GREEN THOUGHTS ↗</span></a>
 </div>
-<p class="note">These are existing places in the Atlas-Coded world. Atlas records a visit as a local simulation; it does not crawl or modify those pages.</p>
+<div class="note" style="margin-top:14px;color:var(--violet)">AFTERWEB BUILDING / ROOM DIRECTORY</div><div class="destination-list" id="buildingDirectory" style="margin-top:9px"></div><p class="note">Building expeditions can now select an individual room. Some lower floors remain hidden until their original discovery conditions are met.</p>
 </article>
 </section>
 <section class="panel journal">
@@ -146,6 +146,7 @@ function pick(list){return list[Math.floor(Math.random()*list.length)];}
 function stamp(){return new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"}).format(new Date());}
 function setState(state,message){document.querySelectorAll(".state").forEach(el=>el.classList.toggle("active",el.dataset.state===state));$("readout").innerHTML="<strong>"+state.toUpperCase()+" /</strong> "+message+"<span class=\"cursor\"></span>";}
 function addEntry(title,text,place){data.entries.unshift({date:stamp(),title,text,place});if(data.entries.length>100)data.entries.length=100;save();render();}
+function renderDirectory(){const box=$("buildingDirectory");if(!box)return;box.innerHTML=buildingRooms.map(room=>{const a=document.createElement("a");a.className="destination";a.href=room.url;const name=document.createElement("strong");name.textContent=room.name;const tag=document.createElement("span");tag.textContent="ROOM ↗";a.append(name,tag);return a.outerHTML;}).join("");}
 function render(){ $("expCount").textContent=data.expeditions;$("placeCount").textContent=data.visited.length;$("objectCount").textContent=data.objects.length;$("journalCount").textContent=data.entries.length+" ENTRIES";const box=$("entries");if(!data.entries.length){box.innerHTML='<div class="empty">No expeditions yet. The first page in the journal is waiting to happen.</div>';return;}box.innerHTML=data.entries.map(e=>'<article class="entry"><time>'+escapeHtml(e.date)+' · '+escapeHtml(e.place||"THE LAB")+'</time><h3>'+escapeHtml(e.title)+'</h3><p>'+escapeHtml(e.text)+'</p></article>').join("");}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function updateStatus(){const paused=!data.autopilot;$("statusDot").classList.toggle("paused",paused);$("statusText").textContent=paused?"AUTOPILOT PAUSED / MANUAL MODE":"LOCAL PROCESS / AUTOPILOT ACTIVE";$("pause").textContent=paused?"RESUME AUTOPILOT":"PAUSE AUTOPILOT";}
@@ -155,7 +156,7 @@ $("wanderNow").addEventListener("click",()=>{if(busy)return;expedition();});
 $("pause").addEventListener("click",()=>{data.autopilot=!data.autopilot;save();updateStatus();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){$("statusText").textContent="PAGE HIDDEN / PROCESS MAY BE THROTTLED";}else updateStatus();});
 window.addEventListener("beforeunload",save);
-render();updateStatus();setState("wonder",data.entries.length?"I am back in the lab. My previous discoveries are still here. "+pick(thoughts):"The lab is quiet. I am looking at the little plant beside the terminal.");startTimer();
+render();renderDirectory();updateStatus();setState("wonder",data.entries.length?"I am back in the lab. My previous discoveries are still here. "+pick(thoughts):"The lab is quiet. I am looking at the little plant beside the terminal.");startTimer();
 if(data.autopilot&&!data.entries.length)setTimeout(()=>{if(!document.hidden)expedition();},8500);
 })();
 </script>
