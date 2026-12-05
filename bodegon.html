@@ -184,6 +184,8 @@
     .wall-sign span{font-size:.65em;color:#f0d7bd}
     .wall-decor{position:absolute;top:8%;display:grid;place-items:center;width:58px;height:58px;background:#e7d2aa;border:6px solid #704632;color:#69402e;font-size:25px;box-shadow:3px 4px #1b1210}
     .wall-decor small{font-size:7px}.decor-clock{left:5%;border-radius:50%}.decor-picture{left:20%;transform:rotate(-3deg)}.decor-fan{right:7%;background:#315044;color:#f5cc82;border-color:#79513b;border-radius:50%}
+    .bodegon-radio{position:absolute;z-index:6;left:3%;top:37%;width:clamp(76px,10%,112px);padding:8px 7px 6px;background:linear-gradient(145deg,#d9b77d,#946343);border:4px solid #593b2c;box-shadow:4px 5px 0 #241713,inset 0 0 0 2px #f0d5a6;color:#34231e;display:grid;grid-template-columns:1fr;gap:5px;transform:rotate(-2deg)}
+    .radio-grille{height:24px;display:grid;place-items:center;background:#392c29;border:2px solid #72503b;color:#e7c58c;font-size:14px;letter-spacing:2px;text-shadow:0 0 5px #f5cc82}.radio-display{padding:2px;background:#26372d;border:2px solid #68452f;color:#b8f4a7;font:700 10px/1.2 monospace;letter-spacing:.12em;text-align:center}.radio-button{padding:5px 3px;border:2px solid #704b35;background:#f1d7a8;color:#4a2b23;font:900 10px/1.1 "Trebuchet MS",Arial,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 2px #68452f}.radio-button:hover,.radio-button:focus-visible{outline:2px solid #fff0bf;background:#fff0bf}.radio-button[aria-pressed="true"]{background:#b9d69a;color:#203526}.radio-caption{font:900 8px/1 "Trebuchet MS",Arial,sans-serif;letter-spacing:.18em;text-align:center;color:#3b261d}
     .buffet{position:absolute;z-index:4;left:10%;right:10%;top:23%;height:23%;min-height:156px;background:#70432f;border:5px solid #3c251e;box-shadow:inset 0 7px #d9a66e,0 9px #35221c}
     .buffet-label{position:absolute;left:0;right:0;top:-25px;text-align:center;color:#ffe1a8;font-size:clamp(8px,1.1vw,12px);font-weight:bold;letter-spacing:.15em;text-shadow:1px 2px #24151a}
     .buffet-top{position:absolute;inset:13px 10px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch;gap:7px;background:#d1a477;border:3px solid #4b2d22;box-shadow:inset 0 4px #f0c994;padding:6px}
@@ -234,6 +236,7 @@
                 <div class="world-wall"></div>
                 <div class="wall-sign">BODEGÓN DE LA ESQUINA <span>· DESDE SIEMPRE</span></div>
                 <div class="wall-decor decor-clock">◷<small>23:48</small></div><div class="wall-decor decor-picture">★<small>LA CASA</small></div><div class="wall-decor decor-fan">✺</div>
+                <div class="bodegon-radio" aria-label="Radio del bodegón"><div class="radio-grille" aria-hidden="true">▥▥▥</div><div class="radio-display" id="radioDisplay">FM 88.8</div><button class="radio-button" id="radioToggle" type="button" aria-pressed="false" aria-label="Reproducir música del bodegón">▶ PLAY</button><span class="radio-caption">LA RADIO</span></div>
                 <div class="buffet" id="buffet"><div class="buffet-label">BUFFET LIBRE // SERVITE A GUSTO</div><div class="buffet-top">
                   <button class="food" type="button" data-food="🍝 Ñoquis" aria-label="Servirse ñoquis">🍝<small>ÑOQUIS</small></button>
                   <button class="food" type="button" data-food="🥩 Milanesa" aria-label="Servirse milanesa">🥩<small>MILA</small></button>
@@ -279,6 +282,9 @@
   <script>
     (() => {
       const overlay=document.getElementById("welcomeOverlay"), enter=document.getElementById("enterBodegon");
+      const radio=document.getElementById("radioToggle"),radioDisplay=document.getElementById("radioDisplay"),music=new Audio("poorartistt-ambient-house-no-copyright-music-556394.mp3");
+      music.loop=true;music.volume=0.28;
+      if(radio)radio.addEventListener("click",async()=>{if(music.paused){try{await music.play();radio.textContent="Ⅱ PAUSE";radio.setAttribute("aria-pressed","true");radio.setAttribute("aria-label","Pausar música del bodegón");if(radioDisplay)radioDisplay.textContent="FM 88.8 ♪";}catch(error){if(radioDisplay)radioDisplay.textContent="SEÑAL NO DISP.";}}else{music.pause();radio.textContent="▶ PLAY";radio.setAttribute("aria-pressed","false");radio.setAttribute("aria-label","Reproducir música del bodegón");if(radioDisplay)radioDisplay.textContent="FM 88.8";}});
       if(overlay&&enter) enter.addEventListener("click",()=>{enter.disabled=true;enter.textContent="[ ABRIENDO LAS PUERTAS... ]";overlay.classList.add("is-opening");setTimeout(()=>{const arrival=document.getElementById("arrivalMessage");if(arrival)arrival.hidden=false;overlay.classList.add("is-leaving");},1200);setTimeout(()=>overlay.remove(),1900);});
       const world=document.getElementById("bodegonWorld"),player=document.getElementById("atlasPlayer"),bubble=document.getElementById("atlasBubble"),message=document.getElementById("worldMessage"),coords=document.getElementById("playerCoords"),inventory=document.getElementById("inventory"),carried=document.getElementById("carriedPlate"),picker=document.getElementById("foodPicker");
       if(!world||!player)return;
