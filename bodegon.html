@@ -50,6 +50,7 @@
     .room-content { position: relative; z-index: 1; max-width: 480px; }
     .lamp { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 16px; background: #ffd58a22; box-shadow: 0 0 45px 20px #ffd58a20; border: 1px solid #ffd58a77; }
     .room p { color: var(--muted); margin: 8px 0; }
+    .arrival-message { color: var(--gold); font-size: .9rem; letter-spacing: .06em; margin: 18px auto 0; max-width: 420px; text-shadow: 0 0 12px #ffd58a55; }
     .welcome-overlay {
       position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
       padding: 22px; background: radial-gradient(ellipse at 50% 42%, #4b2444 0, #160e19 55%, #09070b 100%);
@@ -112,6 +113,7 @@
             <div class="lamp" aria-hidden="true"></div>
             <p>La puerta ya está abierta.</p>
             <p>Hay una mesa esperando y alguien dejó la luz prendida.</p>
+            <p class="arrival-message" id="arrivalMessage" hidden>¡Bienvenides! Ya están adentro. Tómense su tiempo, la casa es nuestra.</p>
             <div class="status">ESTADO: EN SERVICIO</div>
           </div>
         </div>
@@ -138,9 +140,15 @@
       const enter = document.getElementById("enterBodegon");
       if (!overlay || !enter) return;
       enter.addEventListener("click", () => {
+        enter.disabled = true;
+        enter.textContent = "[ ABRIENDO LAS PUERTAS... ]";
         overlay.classList.add("is-opening");
-        window.setTimeout(() => overlay.classList.add("is-leaving"), 850);
-        window.setTimeout(() => overlay.remove(), 1550);
+        window.setTimeout(() => {
+          const arrival = document.getElementById("arrivalMessage");
+          if (arrival) arrival.hidden = false;
+          overlay.classList.add("is-leaving");
+        }, 1800);
+        window.setTimeout(() => overlay.remove(), 2500);
       });
     })();
   </script>
