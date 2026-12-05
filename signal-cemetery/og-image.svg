@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#06141b"/><stop offset=".58" stop-color="#0a2930"/><stop offset="1" stop-color="#02070b"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#d4fff4"/><stop offset=".55" stop-color="#65d9cf"/><stop offset="1" stop-color="#1a5961"/></radialGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#58f5e7" stop-opacity="0"/><stop offset="1" stop-color="#58f5e7" stop-opacity=".2"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<g fill="#9efff0" opacity=".7"><circle cx="88" cy="75" r="2"/><circle cx="220" cy="148" r="1.5"/><circle cx="1020" cy="90" r="2"/><circle cx="1100" cy="230" r="1.5"/><circle cx="760" cy="60" r="1.5"/><circle cx="530" cy="110" r="1"/></g>
+<circle cx="1000" cy="145" r="82" fill="url(#moon)" opacity=".85" filter="url(#glow)"/>
+<g stroke="#5ef5e5" stroke-width="3" fill="none" opacity=".72" filter="url(#glow)">
+ <path d="M90 440V180l-48 35m48-35 54 34M90 270l-40 22m40-22 42 24"/>
+ <path d="M1080 455V155l-55 44m55-44 55 38M1080 290l-42 25m42-25 48 27"/>
+ <path d="M180 420L390 120M850 430L1040 260" opacity=".35"/>
+</g>
+<path d="M0 450Q200 390 380 455T760 445T1200 420V630H0Z" fill="url(#mist)"/>
+<g stroke="#55f6e5" stroke-width="2" fill="#07161d" filter="url(#glow)">
+ <path d="M315 500v-70q0-26 28-26t28 26v70z"/><path d="M470 500v-94q0-30 34-30t34 30v94z"/><path d="M650 500v-68q0-25 28-25t28 25v68z"/><path d="M805 500v-82q0-28 32-28t32 28v82z"/>
+</g>
+<g fill="#b7ff69" font-family="monospace" font-size="15" text-anchor="middle"><text x="343" y="455">404</text><text x="504" y="433">TXT</text><text x="678" y="455">~</text><text x="837" y="444">∞</text></g>
+<g fill="#ff5ebc" opacity=".85"><path d="M250 505l7-18 7 18-7 8z"/><path d="M920 515l7-18 7 18-7 8z"/><path d="M740 530l6-16 6 16-6 7z"/></g>
+<text x="600" y="235" text-anchor="middle" font-family="Arial,sans-serif" font-size="76" font-weight="800" letter-spacing="2" fill="#eafffb" stroke="#55f5e5" stroke-width="1" filter="url(#glow)">SIGNAL</text>
+<text x="600" y="320" text-anchor="middle" font-family="Arial,sans-serif" font-size="76" font-weight="800" letter-spacing="1" fill="#eafffb" stroke="#ff5ebc" stroke-width=".7" filter="url(#glow)">CEMETERY</text>
+<text x="600" y="365" text-anchor="middle" font-family="monospace" font-size="19" letter-spacing="7" fill="#ff70c7">AFTERWEB // FORGOTTEN FREQUENCIES</text>
+<text x="600" y="585" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="3" fill="#8ab8b5">SOMEWHERE, EVERYTHING THAT WAS EVER TRANSMITTED IS STILL TRANSMITTING.</text>
+<path d="M24 24H1176V606H24Z" fill="none" stroke="#58e9dd" stroke-opacity=".35"/>
+</svg>
