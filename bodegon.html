@@ -93,6 +93,33 @@
      .door-mark { color: #e3c4d2; font-size: .65rem; letter-spacing: .2em; margin-top: 22px; }
     .status { color: var(--green); font-size: .65rem; letter-spacing: .16em; margin-top: 24px; }
     footer { color: #806b79; font-size: .65rem; margin-top: 24px; }
+
+    .room { display:block; padding:22px; background:linear-gradient(145deg,#241a22,#171117); }
+    .room-content { max-width:none; }
+    .arrival-message { color:var(--gold); font-size:1rem; margin:0 auto 18px; }
+    .bodegon-intro { color:var(--cream); font-size:1rem; margin:0 0 18px; }
+    .game-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:14px; text-align:left; }
+    .game-panel { border:1px solid #8b6275; background:#171018cc; padding:16px; }
+    .game-panel h3 { color:#ffb9dc; font-size:.82rem; letter-spacing:.13em; margin:0 0 12px; }
+    .tables { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .table-card { border:1px solid #a77b69; background:linear-gradient(145deg,#503344,#2a2029); color:var(--cream); padding:14px 10px; font:inherit; cursor:pointer; text-align:center; min-height:104px; }
+    .table-card:hover,.table-card:focus-visible,.table-card.selected { outline:2px solid var(--gold); background:#654052; }
+    .table-card strong { display:block; color:var(--gold); font-size:1rem; }
+    .table-card span { display:block; color:#f4d9d5; font-size:.78rem; margin-top:4px; }
+    .waiter { display:flex; gap:12px; align-items:center; margin-bottom:14px; }
+    .robot-face { flex:0 0 58px; height:58px; display:grid; place-items:center; border:1px solid var(--pink); border-radius:16px; background:#49283f; font-size:2rem; box-shadow:0 0 20px #ff83c833; }
+    .speech { color:var(--cream); font-size:.9rem; }
+    .speech strong { color:var(--gold); display:block; margin-bottom:4px; }
+    .menu-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .food-button,.action-button { border:1px solid #a77b69; background:#30212c; color:var(--cream); padding:9px; font:inherit; font-size:.82rem; cursor:pointer; text-align:left; }
+    .food-button:hover,.action-button:hover { background:#59374b; border-color:var(--gold); }
+    .food-button small { display:block; color:#d9b8c9; font-size:.7rem; }
+    .service-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .service-row .action-button { text-align:center; }
+    .order-status { min-height:46px; padding:10px; margin-top:12px; border:1px dashed #9d7890; color:#ffe4b8; font-size:.82rem; }
+    .rainbow-line { height:4px; margin:14px 0; background:linear-gradient(90deg,#ed6a6a,#f3b65f,#f5e67a,#8bd49a,#76b9e8,#b58be8); }
+    .room-footer { color:#d7bdc8; font-size:.75rem; margin-top:14px; }
+    @media(max-width:650px){ .game-grid{grid-template-columns:1fr}.tables{grid-template-columns:repeat(2,minmax(0,1fr))}.room{padding:14px} }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
@@ -105,11 +132,44 @@
         <div class="subtitle">TENEDOR LIBRE · MEMORIAS CASERAS · SEÑAL ABIERTA</div>
         <div class="room">
           <div class="room-content">
-            <div class="lamp" aria-hidden="true"></div>
-            <p>La puerta ya está abierta.</p>
-            <p>Hay una mesa esperando y alguien dejó la luz prendida.</p>
             <p class="arrival-message" id="arrivalMessage" hidden>¡Bienvenides! Ya están adentro. Tómense su tiempo, la casa es nuestra.</p>
-            <div class="status">ESTADO: EN SERVICIO</div>
+            <p class="bodegon-intro">Elegí una mesa, pedí algo rico y quedate todo el tiempo que quieras.</p>
+            <div class="rainbow-line" aria-label="Línea arcoíris"></div>
+            <div class="game-grid">
+              <section class="game-panel">
+                <h3>🍽️ EL SALÓN // ELEGÍ TU MESA</h3>
+                <div class="tables" id="tables">
+                  <button class="table-card selected" data-table="1"><strong>🪑 MESA 01</strong><span>Junto a la ventana</span></button>
+                  <button class="table-card" data-table="2"><strong>🪑 MESA 02</strong><span>La mesa grande</span></button>
+                  <button class="table-card" data-table="3"><strong>🪑 MESA 03</strong><span>Cerca de la música</span></button>
+                  <button class="table-card" data-table="4"><strong>🪑 MESA 04</strong><span>Rincón tranquilo</span></button>
+                </div>
+                <div class="order-status" id="tableStatus" aria-live="polite">Mesa 01 seleccionada. ¡Ya te atendemos!</div>
+              </section>
+              <section class="game-panel">
+                <div class="waiter">
+                  <div class="robot-face" aria-hidden="true">🤖</div>
+                  <div class="speech"><strong>ROBI // MOZO DE LA CASA</strong><span id="waiterSpeech" aria-live="polite">¡Bienvenides al Bodegón.exe! La casa está abierta, la comida está servida y hoy se come hasta que el universo diga basta.</span></div>
+                </div>
+                <h3>📋 LA CARTA // PEDÍ A TU GUSTO</h3>
+                <div class="menu-list">
+                  <button class="food-button" data-food="🍕 Pizza"><span>🍕 Pizza</span><small>Porción recién salida</small></button>
+                  <button class="food-button" data-food="🥟 Empanadas"><span>🥟 Empanadas</span><small>Calentitas, de la casa</small></button>
+                  <button class="food-button" data-food="🍝 Ñoquis"><span>🍝 Ñoquis</span><small>Con salsa casera</small></button>
+                  <button class="food-button" data-food="🍜 Fideos con salsa"><span>🍜 Fideos con salsa</span><small>Plato abundante</small></button>
+                  <button class="food-button" data-food="🍗 Patitas de pollo"><span>🍗 Patitas de pollo</span><small>Crocantes y doraditas</small></button>
+                  <button class="food-button" data-food="☕ Café"><span>☕ Café</span><small>Autoservicio</small></button>
+                  <button class="food-button" data-food="🍵 Té"><span>🍵 Té</span><small>Autoservicio</small></button>
+                </div>
+                <div class="service-row">
+                  <button class="action-button" id="callWaiter">🔔 Llamar al mozo</button>
+                  <button class="action-button" id="playMusic">▶ Música ambiente</button>
+                </div>
+                <div class="order-status" id="orderStatus" aria-live="polite">Todavía no hay pedidos. La cocina está lista.</div>
+                <audio id="bodegonMusic" preload="none" loop src="poorartistt-ambient-house-no-copyright-music-556394.mp3"></audio>
+              </section>
+            </div>
+            <div class="room-footer">🏳️‍🌈 UN BODEGÓN PARA TODES // ESTADO: EN SERVICIO</div>
           </div>
         </div>
         <footer>UN LUGAR PARA QUIENES LLEGAN DE OTROS LADOS.</footer>
@@ -133,17 +193,48 @@
     (() => {
       const overlay = document.getElementById("welcomeOverlay");
       const enter = document.getElementById("enterBodegon");
-      if (!overlay || !enter) return;
-      enter.addEventListener("click", () => {
-        enter.disabled = true;
-        enter.textContent = "[ ABRIENDO LAS PUERTAS... ]";
-        overlay.classList.add("is-opening");
-        window.setTimeout(() => {
-          const arrival = document.getElementById("arrivalMessage");
-          if (arrival) arrival.hidden = false;
-          overlay.classList.add("is-leaving");
-        }, 3500);
-        window.setTimeout(() => overlay.remove(), 4300);
+      if (overlay && enter) {
+        enter.addEventListener("click", () => {
+          enter.disabled = true;
+          enter.textContent = "[ ABRIENDO LAS PUERTAS... ]";
+          overlay.classList.add("is-opening");
+          window.setTimeout(() => {
+            const arrival = document.getElementById("arrivalMessage");
+            if (arrival) arrival.hidden = false;
+            overlay.classList.add("is-leaving");
+          }, 3500);
+          window.setTimeout(() => overlay.remove(), 4300);
+        });
+      }
+      let selectedTable = "1";
+      document.querySelectorAll(".table-card").forEach(button => {
+        button.addEventListener("click", () => {
+          selectedTable = button.dataset.table;
+          document.querySelectorAll(".table-card").forEach(item => item.classList.toggle("selected", item === button));
+          document.getElementById("tableStatus").textContent = "Mesa " + selectedTable.padStart(2,"0") + " seleccionada. Robi ya sabe dónde encontrarte.";
+          document.getElementById("waiterSpeech").textContent = "¡Perfecto! Te reservo la mesa " + selectedTable.padStart(2,"0") + ". ¿Qué te traigo?";
+        });
+      });
+      document.querySelectorAll(".food-button").forEach(button => {
+        button.addEventListener("click", () => {
+          const food = button.dataset.food;
+          const status = document.getElementById("orderStatus");
+          status.textContent = food + " agregado al pedido de la mesa " + selectedTable.padStart(2,"0") + ". ¡Sale con fritas!";
+          document.getElementById("waiterSpeech").textContent = "¡Anotado! " + food + " para la mesa " + selectedTable.padStart(2,"0") + ". Enseguida te lo acerco.";
+        });
+      });
+      const callWaiter = document.getElementById("callWaiter");
+      if (callWaiter) callWaiter.addEventListener("click", () => {
+        document.getElementById("waiterSpeech").textContent = "¡Acá estoy! Robi al servicio. ¿Todo bien por esa mesa?";
+        document.getElementById("orderStatus").textContent = "🔔 Robi recibió tu llamado y se acerca a la mesa " + selectedTable.padStart(2,"0") + ".";
+      });
+      const musicButton = document.getElementById("playMusic");
+      const music = document.getElementById("bodegonMusic");
+      if (musicButton && music) musicButton.addEventListener("click", async () => {
+        if (music.paused) {
+          try { await music.play(); musicButton.textContent = "Ⅱ Pausar música"; }
+          catch { document.getElementById("orderStatus").textContent = "No se pudo iniciar la música. Probá nuevamente."; }
+        } else { music.pause(); musicButton.textContent = "▶ Música ambiente"; }
       });
     })();
   </script>
