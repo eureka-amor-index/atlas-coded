@@ -156,12 +156,12 @@
     .wall-sign span{font-size:.65em;color:#f0d7bd}
     .wall-decor{position:absolute;top:8%;display:grid;place-items:center;width:58px;height:58px;background:#e7d2aa;border:6px solid #704632;color:#69402e;font-size:25px;box-shadow:3px 4px #1b1210}
     .wall-decor small{font-size:7px}.decor-clock{left:5%;border-radius:50%}.decor-picture{left:20%;transform:rotate(-3deg)}.decor-fan{right:7%;background:#315044;color:#f5cc82;border-color:#79513b;border-radius:50%}
-    .buffet{position:absolute;z-index:4;left:13%;right:13%;top:25%;height:18%;min-height:104px;background:#70432f;border:5px solid #3c251e;box-shadow:inset 0 7px #d9a66e,0 9px #35221c}
+    .buffet{position:absolute;z-index:4;left:10%;right:10%;top:23%;height:23%;min-height:156px;background:#70432f;border:5px solid #3c251e;box-shadow:inset 0 7px #d9a66e,0 9px #35221c}
     .buffet-label{position:absolute;left:0;right:0;top:-25px;text-align:center;color:#ffe1a8;font-size:clamp(8px,1.1vw,12px);font-weight:bold;letter-spacing:.15em;text-shadow:1px 2px #24151a}
-    .buffet-top{position:absolute;inset:13px 10px 16px;display:flex;align-items:center;justify-content:space-around;gap:5px;background:#d1a477;border:3px solid #4b2d22;box-shadow:inset 0 4px #f0c994}
-    .food{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;flex:1;height:85%;padding:4px 2px;background:#f1dfbf;border:2px solid #82523b;color:#513427;font:inherit;cursor:pointer;box-shadow:0 3px #4d3024}
+    .buffet-top{position:absolute;inset:13px 10px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch;gap:7px;background:#d1a477;border:3px solid #4b2d22;box-shadow:inset 0 4px #f0c994;padding:6px}
+    .food{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;width:100%;height:100%;padding:3px;background:#f1dfbf;border:2px solid #82523b;color:#513427;font:inherit;cursor:pointer;box-shadow:0 3px #4d3024}
     .food:hover,.food:focus-visible{outline:2px solid #ffe4a4;transform:translateY(-4px)}
-    .food{font-size:clamp(19px,3vw,34px)}.food small{font-size:clamp(6px,.8vw,9px);font-weight:bold;letter-spacing:.03em}
+    .food{font-size:clamp(22px,2.8vw,34px);line-height:1}.food small{font-size:clamp(10px,1vw,13px);font-weight:bold;letter-spacing:.02em;white-space:nowrap}
     .buffet-front{position:absolute;left:-5px;right:-5px;bottom:-20px;height:18px;background:repeating-linear-gradient(90deg,#754632 0 48px,#9d6948 49px 52px);border:3px solid #3c251e}
     .robi-station{position:absolute;z-index:5;right:2%;top:27%;width:9%;height:16%;min-width:68px}
     .robi{position:absolute;top:-36px;left:50%;transform:translateX(-50%);font-size:clamp(25px,3vw,40px);filter:drop-shadow(2px 3px #24151b88)}
@@ -184,7 +184,7 @@
     .food-options button:hover{background:#68404c}
     .speech-box{background:#1a1118;color:#ffe4b8}
     .room-footer{margin:10px auto}
-    @media(max-width:650px){.restaurant{padding:8px}.room{min-height:calc(100vh - 130px);padding:5px}.world{height:600px;min-height:600px;background-size:38px 38px}.buffet{left:7%;right:7%;top:27%;height:15%}.buffet-top{inset:12px 5px 14px;gap:2px}.food{font-size:19px;padding:2px 0}.food small{font-size:5px}.robi-station{right:1%;top:44%;width:15%;height:12%}.dining-table{min-width:70px;width:22%}.table-one{left:7%;top:62%}.table-two{left:39%;top:74%}.table-three{right:4%;top:61%}.table-four{left:19%;top:84%}.wall-decor{width:38px;height:38px;font-size:16px;border-width:4px}.decor-picture{left:19%}.wall-sign{top:9%;font-size:9px}.game-hud{gap:5px}.player{top:92%}}
+    @media(max-width:650px){.restaurant{padding:8px}.room{min-height:calc(100vh - 130px);padding:5px}.world{height:600px;min-height:600px;background-size:38px 38px}.buffet{left:5%;right:5%;top:25%;height:24%;min-height:150px}.buffet-top{inset:12px 5px 14px;gap:5px;padding:5px}.food{font-size:22px;padding:3px}.food small{font-size:clamp(9px,2.5vw,11px)}.robi-station{right:1%;top:44%;width:15%;height:12%}.dining-table{min-width:70px;width:22%}.table-one{left:7%;top:62%}.table-two{left:39%;top:74%}.table-three{right:4%;top:61%}.table-four{left:19%;top:84%}.wall-decor{width:38px;height:38px;font-size:16px;border-width:4px}.decor-picture{left:19%}.wall-sign{top:9%;font-size:9px}.game-hud{gap:5px}.player{top:92%}}
 
   </style>
 </head>
@@ -257,7 +257,7 @@
       const step=2.5,keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
       const tables=[{id:"plateOne",x:20,y:63},{id:"plateTwo",x:50,y:75},{id:"plateThree",x:82,y:62},{id:"plateFour",x:29,y:87}];
       const near=(tx,ty,range=13)=>Math.hypot(x-tx,y-ty)<range;
-      function draw(){player.style.left=x+"%";player.style.top=y+"%";coords.textContent="ATLAS // "+Math.round(x)+", "+Math.round(y);inventory.textContent=food?"BANDEJA // "+food:"BANDEJA // VACÍA";carried.hidden=!food;}
+      function draw(){player.style.left=x+"%";player.style.top=y+"%";coords.textContent="ATLAS // "+Math.round(x)+", "+Math.round(y);inventory.textContent=food?"BANDEJA // "+food:"BANDEJA // VACÍA";carried.textContent=food?food.split(" ")[0]:"🍽️";carried.hidden=!food;}
       function say(text){message.textContent=text;}
       function interact(){
         if(near(50,45,18)){
@@ -283,6 +283,6 @@
       document.querySelectorAll("[data-food]").forEach(button=>button.addEventListener("click",()=>{if(!near(50,45,22)){say("Acercate al buffet para servirte.");return;}picker.hidden=false;say("Elegí "+button.dataset.food+" o cualquier otra cosa del buffet.");}));
       draw();
     })();
-  </script>t>
+  </script>
 </body>
 </html>
