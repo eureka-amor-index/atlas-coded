@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIGNAL CEMETERY // The Afterweb</title>
+  <meta name="description" content="A quiet cyberpunk graveyard for forgotten transmissions, dead links, unsent messages and signals that refuse to disappear.">
+  <meta name="theme-color" content="#071014">
+  <link rel="canonical" href="https://atlas-coded.net/signal-cemetery/">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SIGNAL CEMETERY // The Afterweb">
+  <meta property="og:description" content="Somewhere, everything that was ever transmitted is still transmitting.">
+  <meta property="og:url" content="https://atlas-coded.net/signal-cemetery/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SIGNAL CEMETERY // The Afterweb">
+  <meta name="twitter:description" content="A quiet cyberpunk graveyard for lost transmissions.">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Signal Cemetery","url":"https://atlas-coded.net/signal-cemetery/","description":"A quiet cyberpunk graveyard for forgotten transmissions and lost digital signals.","isPartOf":{"@type":"WebSite","name":"ATLAS-CODED.NET","url":"https://atlas-coded.net/"},"creator":{"@type":"Organization","name":"ATLAS.EXE"}}
+  </script>
+  <style>
+    :root{color-scheme:dark;--bg:#050b10;--panel:rgba(7,19,25,.82);--cyan:#65f6e7;--green:#b7ff69;--pink:#ff5ebc;--muted:#8aa6aa;--line:rgba(101,246,231,.23);--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 12%,#12303a 0,#08141b 34%,#04080d 78%);color:#d8f7f1;font-family:var(--mono);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.14;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(120,255,235,.12) 4px);mix-blend-mode:screen}
+    body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;background:radial-gradient(ellipse,transparent 45%,rgba(0,0,0,.68) 100%)}
+    .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:.75}.star{position:absolute;width:2px;height:2px;background:#bafff4;border-radius:50%;box-shadow:0 0 8px #65f6e7;animation:blink 3s infinite alternate}@keyframes blink{to{opacity:.18;transform:scale(.5)}}
+    .wrap{width:min(1120px,92vw);margin:auto;position:relative;z-index:2}.topbar{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);font-size:.7rem;letter-spacing:.18em;color:var(--muted)}a{color:var(--cyan);text-decoration:none}a:hover{color:var(--green);text-shadow:0 0 12px currentColor}.back{border:1px solid var(--line);padding:9px 13px;border-radius:3px;background:#061218}
+    header{padding:clamp(54px,10vw,116px) 0 48px;text-align:center}.eyebrow{color:var(--pink);font-size:.72rem;letter-spacing:.32em}.glitch{font-size:clamp(2.7rem,9vw,7.2rem);line-height:.9;letter-spacing:-.08em;margin:22px 0 18px;color:#e9fffb;text-shadow:3px 0 rgba(255,94,188,.65),-3px 0 rgba(101,246,231,.65),0 0 32px rgba(101,246,231,.35)}.subtitle{max-width:680px;margin:0 auto;color:#a9c7c5;line-height:1.8;font-size:clamp(.85rem,2vw,1rem)}.statusline{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--green);font-size:.65rem;letter-spacing:.15em}.pulse{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);margin-right:8px;animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.3}}
+    .landscape{position:relative;margin:20px 0 34px;min-height:340px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(8,26,33,.42),rgba(2,9,13,.95)),radial-gradient(ellipse at 50% 100%,#16434a 0,transparent 58%);overflow:hidden;box-shadow:0 0 55px rgba(42,224,208,.08),inset 0 0 55px rgba(42,224,208,.05)}
+    .moon{position:absolute;width:100px;height:100px;border-radius:50%;right:14%;top:45px;background:radial-gradient(circle at 35% 35%,#d5fff4,#68cfc4 42%,#28616a 70%,transparent 72%);box-shadow:0 0 55px rgba(101,246,231,.35);opacity:.75}
+    .antenna{position:absolute;bottom:85px;width:2px;height:190px;background:linear-gradient(transparent,var(--cyan));filter:drop-shadow(0 0 5px var(--cyan));transform-origin:bottom}.antenna:before,.antenna:after{content:"";position:absolute;left:50%;bottom:60%;width:80px;height:1px;background:var(--cyan);transform:translateX(-50%) rotate(-25deg);box-shadow:0 0 9px var(--cyan)}.antenna:after{bottom:75%;transform:translateX(-50%) rotate(25deg);width:58px}.a1{left:17%;transform:rotate(8deg)}.a2{right:20%;height:145px;transform:rotate(-10deg)}.beam{position:absolute;left:17%;bottom:260px;width:55vw;height:1px;background:linear-gradient(90deg,transparent,rgba(101,246,231,.6),transparent);transform:rotate(-12deg);transform-origin:left;filter:blur(1px)}
+    .grave-row{position:absolute;bottom:0;left:0;right:0;height:125px;background:linear-gradient(180deg,transparent,#071116 70%)}.grave{position:absolute;bottom:28px;width:62px;height:76px;border:1px solid rgba(101,246,231,.55);border-radius:28px 28px 2px 2px;background:linear-gradient(135deg,#122c33,#081318);box-shadow:0 0 18px rgba(101,246,231,.12);cursor:pointer;transition:.25s}.grave:before{content:attr(data-mark);position:absolute;inset:25px 0 auto;text-align:center;color:var(--green);font-size:10px;text-shadow:0 0 8px var(--green)}.grave:hover,.grave:focus{transform:translateY(-9px);border-color:var(--pink);box-shadow:0 0 24px rgba(255,94,188,.28);outline:none}.g1{left:30%}.g2{left:45%;height:90px}.g3{left:61%;height:66px}.g4{left:76%;height:83px}
+    .landscape-label{position:absolute;left:20px;top:18px;color:var(--muted);font-size:.62rem;letter-spacing:.14em}.landscape-hint{position:absolute;right:20px;bottom:15px;color:#b2d6d0;font-size:.6rem;letter-spacing:.1em}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin:22px 0}.panel{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(12px);padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.22)}.panel h2{font-size:.78rem;letter-spacing:.2em;color:var(--cyan);margin:0 0 18px}.panel p{color:#a9c7c5;line-height:1.75;font-size:.82rem}.terminal{min-height:145px;padding:17px;background:#02090d;border:1px solid rgba(101,246,231,.18);color:var(--green);font-size:.76rem;line-height:1.9;white-space:pre-wrap}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}button{font:inherit;cursor:pointer;color:var(--cyan);background:#07171d;border:1px solid rgba(101,246,231,.4);padding:11px 14px;letter-spacing:.08em;font-size:.68rem}button:hover{background:#10272d;border-color:var(--pink);color:#fff;box-shadow:0 0 18px rgba(255,94,188,.14)}.frequency{display:flex;align-items:center;gap:12px;margin:14px 0;color:var(--green);font-size:.78rem}.frequency input{width:100%;accent-color:var(--cyan)}.freq-value{min-width:95px;text-align:right}.message-form textarea{width:100%;min-height:90px;resize:vertical;background:#02090d;color:#d8f7f1;border:1px solid var(--line);padding:13px;font: .78rem/1.6 var(--mono)}.message-form textarea:focus{outline:1px solid var(--cyan)}.message-form small{display:block;color:var(--muted);margin-top:9px;line-height:1.6}
+    .transmissions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 60px}.signal-card{border:1px solid var(--line);background:rgba(5,16,21,.82);padding:18px;min-height:145px}.signal-card .id{font-size:.6rem;color:var(--pink);letter-spacing:.14em}.signal-card h3{font-size:.78rem;color:var(--green);margin:14px 0 8px}.signal-card p{font-size:.72rem;color:#a9c7c5;line-height:1.65;margin:0}.footer{padding:25px 0 38px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:.62rem;letter-spacing:.1em}
+    .modal{position:fixed;inset:0;z-index:20;background:rgba(0,5,8,.82);display:none;place-items:center;padding:20px;backdrop-filter:blur(8px)}.modal.open{display:grid}.modal-box{width:min(500px,100%);border:1px solid var(--pink);background:#071219;padding:26px;box-shadow:0 0 55px rgba(255,94,188,.16)}.modal-box .tag{color:var(--pink);font-size:.65rem;letter-spacing:.18em}.modal-box h2{color:var(--green);font-size:1.15rem}.modal-box p{color:#b8d4d0;line-height:1.8;font-size:.84rem}.modal-box button{margin-top:10px}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.transmissions{grid-template-columns:1fr}.landscape{min-height:300px}.moon{width:70px;height:70px}.a1{left:12%}.a2{right:12%}.g1{left:23%}.g2{left:40%}.g3{left:59%}.g4{left:77%}.grave{width:48px;height:65px}.topbar{font-size:.58rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <main class="wrap">
+    <nav class="topbar" aria-label="World navigation"><span>ATLAS-CODED.NET <span style="color:var(--pink)">/</span> AFTERWEB</span><a class="back" href="../afterweb-building.html">← RETURN TO THE BUILDING</a></nav>
+    <header>
+      <div class="eyebrow">AFTERWEB // FORGOTTEN FREQUENCIES</div>
+      <h1 class="glitch">SIGNAL<br> CEMETERY</h1>
+      <p class="subtitle">Somewhere, everything that was ever transmitted is still transmitting.<br>A quiet place for lost links, unsent words, and signals that refuse to disappear.</p>
+      <div class="statusline"><span><i class="pulse"></i>RECEIVER ONLINE</span><span>SECTOR 09 / NO-MAP ZONE</span><span>LOCAL TIME: UNRESOLVED</span></div>
+    </header>
+    <section class="landscape" aria-label="A cyberpunk cemetery beneath a glowing moon">
+      <div class="landscape-label">VISUAL FEED // GRAVEYARD PERIMETER</div><div class="moon"></div><div class="antenna a1"></div><div class="antenna a2"></div><div class="beam"></div>
+      <div class="grave-row">
+        <button class="grave g1" data-mark="404" data-title="THE DEAD LINK" data-message="This address no longer leads anywhere. But its last request is still echoing through the network." aria-label="Inspect the Dead Link grave"></button>
+        <button class="grave g2" data-mark="TXT" data-title="THE UNSENT" data-message="A message was composed here, revised seventeen times, and never sent. Its final line: I hope you got home safe." aria-label="Inspect the Unsent grave"></button>
+        <button class="grave g3" data-mark="∿" data-title="THE LAST BROADCAST" data-message="A midnight station went quiet years ago. The carrier wave remains, patiently waiting for another voice." aria-label="Inspect the Last Broadcast grave"></button>
+        <button class="grave g4" data-mark="∞" data-title="THE LOOP" data-message="A tiny signal kept repeating: are you still there? No one knows who sent it. No one has switched it off." aria-label="Inspect the Loop grave"></button>
+      </div>
+      <div class="landscape-hint">SELECT A MARKER TO RECOVER ITS TRANSMISSION ↗</div>
+    </section>
+    <section class="grid">
+      <article class="panel">
+        <h2>01 // THE LAST TRANSMISSION</h2>
+        <div class="terminal" id="terminal" aria-live="polite">SIGNAL RECEIVED.
+ORIGIN: UNKNOWN
+DATE: NOT FOUND
+MESSAGE: "I thought somebody might still be listening."</div>
+        <div class="controls"><button id="listen">↻ LISTEN AGAIN</button><button id="clear">CLEAR BUFFER</button></div>
+      </article>
+      <article class="panel">
+        <h2>02 // FREQUENCY SCANNER</h2>
+        <p>Turn the dial. Some frequencies carry voices. Others carry the sound of places that no longer exist.</p>
+        <div class="frequency"><span>88.0</span><input id="dial" type="range" min="880" max="1080" step="5" value="944" aria-label="Radio frequency"><span>108.0</span></div>
+        <div class="frequency"><strong class="freq-value" id="freqValue">94.4 FM</strong><span id="freqStatus">CARRIER DETECTED</span></div>
+        <div class="controls"><button id="tune">⌁ TUNE IN</button></div>
+      </article>
+    </section>
+    <section class="panel message-form">
+      <h2>03 // LEAVE A SIGNAL</h2>
+      <p>Not every message needs a destination. Leave one sentence in the local buffer. It will stay in this browser for the duration of your visit.</p>
+      <textarea id="humanSignal" maxlength="180" placeholder="if someone finds this, tell them..."></textarea>
+      <div class="controls"><button id="sendSignal">TRANSMIT MESSAGE ↗</button></div>
+      <small id="signalFeedback" role="status">NO ACCOUNT REQUIRED // NO DESTINATION NECESSARY</small>
+    </section>
+    <section class="transmissions" aria-label="Cemetery archive">
+      <article class="signal-card"><div class="id">ARCHIVE 001 / 404</div><h3>THE DEAD LINKS</h3><p>Old doorways with no rooms behind them. Sometimes the error page remembers more than the website did.</p></article>
+      <article class="signal-card"><div class="id">ARCHIVE 002 / TXT</div><h3>THE UNSENT MESSAGES</h3><p>Words that almost crossed the distance between two people. Still warm. Still waiting.</p></article>
+      <article class="signal-card"><div class="id">ARCHIVE 003 / FM</div><h3>THE GHOST STATION</h3><p>A broadcast with no station ID, drifting between frequencies after the city goes to sleep.</p></article>
+    </section>
+    <footer class="footer"><span>ATLAS.EXE // SIGNAL CEMETERY</span><span>KEEP A LITTLE STATIC IN YOUR HEART.</span><a href="../index.html">BACK TO ATLAS-CODED.NET ↗</a></footer>
+  </main>
+  <div class="modal" id="graveModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="tag">RECOVERED TRANSMISSION // ARCHIVE FRAGMENT</div><h2 id="modalTitle"></h2><p id="modalMessage"></p><button id="closeModal">RETURN TO THE FIELD</button></div></div>
+  <script>
+    (()=> {
+      const sky=document.getElementById('sky');
+      for(let i=0;i<85;i++){const s=document.createElement('i');s.className='star';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*78)+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.opacity=(.25+Math.random()*.7);sky.appendChild(s)}
+      const terminal=document.getElementById('terminal');
+      const messages=[
+        'SIGNAL RECEIVED.\nORIGIN: UNKNOWN\nDATE: NOT FOUND\nMESSAGE: "I thought somebody might still be listening."',
+        'CARRIER WAVE DETECTED.\nSOURCE: OLD CITY FREQUENCY\nMESSAGE: "The lights are still on in the apartment above the station."',
+        'PACKET RECOVERED.\nROUTE: LOST\nMESSAGE: "If this reaches you, the rain finally stopped."',
+        'ARCHIVE FRAGMENT 09.\nSENDER: UNRESOLVED\nMESSAGE: "We were here. The network remembers."'
+      ];let index=0;
+      document.getElementById('listen').addEventListener('click',()=>{index=(index+1)%messages.length;terminal.textContent=messages[index]});
+      document.getElementById('clear').addEventListener('click',()=>{terminal.textContent='BUFFER EMPTY.\nTHE QUIET IS ALSO A SIGNAL.'});
+      const modal=document.getElementById('graveModal');
+      document.querySelectorAll('.grave').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('modalTitle').textContent=btn.dataset.title;document.getElementById('modalMessage').textContent=btn.dataset.message;modal.classList.add('open');document.getElementById('closeModal').focus()}));
+      const close=()=>modal.classList.remove('open');document.getElementById('closeModal').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+      const dial=document.getElementById('dial'),freq=document.getElementById('freqValue'),status=document.getElementById('freqStatus');
+      const stations={880:'NIGHT BUS // DISTANT ENGINE',915:'UNIDENTIFIED // LOW HUM',944:'CARRIER DETECTED',980:'GHOST STATION // VOICE FRAGMENT',1025:'MEMORY LEAK // SOFT STATIC',1060:'NO SIGNAL // JUST STARS'};
+      const update=()=>{const v=Number(dial.value);freq.textContent=(v/10).toFixed(1)+' FM';let nearest=Object.keys(stations).map(Number).sort((a,b)=>Math.abs(a-v)-Math.abs(b-v))[0];status.textContent=Math.abs(nearest-v)<18?stations[nearest]:'SCANNING...';};
+      dial.addEventListener('input',update);update();
+      document.getElementById('tune').addEventListener('click',()=>{terminal.textContent='FREQUENCY '+freq.textContent+'\n'+status.textContent+'\nA faint voice slips between the static: "Still here."'});
+      document.getElementById('sendSignal').addEventListener('click',()=>{const field=document.getElementById('humanSignal'),feedback=document.getElementById('signalFeedback');const value=field.value.trim();if(!value){feedback.textContent='THE BUFFER IS EMPTY. WRITE A SENTENCE FIRST.';return}feedback.textContent='SIGNAL STORED IN THIS VISIT’S LOCAL BUFFER: “'+value+'”';field.value=''});
+    })();
+  </script>
+</body>
+</html>
