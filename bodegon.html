@@ -264,6 +264,7 @@
           if(food){say("🤖 Robi: ¡Esa bandeja se ve espectacular! Buscate una mesa libre para disfrutarla.");return;}
           picker.hidden=false;say("🍽️ Buffet libre. Elegí qué querés poner en tu plato.");return;
         }
+        if(servedTable&&near(servedTable.x,servedTable.y,15)){const target=document.getElementById(servedTable.id);say("💗 Ñam, ñam. Un buen plato de bodegón y tiempo para disfrutarlo. ¡Buen provecho!");target.textContent="✨";servedTable=null;return;}
         const table=tables.find(t=>near(t.x,t.y,13));
         if(table){
           const target=document.getElementById(table.id);
@@ -271,7 +272,6 @@
           if(target.textContent.trim()){say("Esta mesa ya tiene un plato. Probá con otra mesa libre.");return;}
           target.textContent=food;servedTable=table;food=null;draw();say("🍽️ Dejaste tu plato en la mesa. Presioná E otra vez para sentarte y comer.");return;
         }
-        if(servedTable&&near(servedTable.x,servedTable.y,15)){const target=document.getElementById(servedTable.id);say("💗 Ñam, ñam. Un buen plato de bodegón y tiempo para disfrutarlo. ¡Buen provecho!");target.textContent="✨";servedTable=null;return;}
         if(near(91,42,16)){say("🤖 Robi: ¡Buenas! El buffet está al fondo, contra la pared. Servite todo lo que quieras.");return;}
         picker.hidden=true;say("Explorá el salón. El buffet está contra la pared del fondo; acercate y presioná E para servirte.");
       }
