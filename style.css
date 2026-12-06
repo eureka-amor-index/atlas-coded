@@ -113,13 +113,20 @@ button {
   inset: 15% 7% auto;
   text-align: center;
   transform: rotate(var(--tilt, 0deg));
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .kicker {
   display: inline-block;
+  position: relative;
+  z-index: 12;
   pointer-events: auto;
-  margin: 0 0 clamp(12px, 2.4vw, 20px);
+  cursor: help;
+  padding: 8px 12px;
+  margin: -8px -12px clamp(4px, 1.5vw, 12px);
+  border: 1px solid rgba(246, 238, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(5, 3, 6, 0.42);
   color: rgba(246, 238, 255, 0.88);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: clamp(0.64rem, 1.7vw, 0.84rem);
