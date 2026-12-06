@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121b">
+  <title>THE BUREAUCRATIC DISTRICT // Afterweb</title>
+  <meta name="description" content="The administrative heart of the Afterweb. A district for cosmic departments, impossible paperwork, and entities that refuse to stay filed.">
+  <link rel="canonical" href="https://atlas-coded.net/bureaucratic-district.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="THE BUREAUCRATIC DISTRICT // Afterweb">
+  <meta property="og:description" content="All existence is subject to administrative review.">
+  <meta property="og:url" content="https://atlas-coded.net/bureaucratic-district.html">
+  <meta property="og:image" content="https://atlas-coded.net/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="THE BUREAUCRATIC DISTRICT // Afterweb">
+  <meta name="twitter:description" content="A civic centre for the impossible, the unfiled, and the not-quite-deleted.">
+  <style>
+    :root{color-scheme:dark;--bg:#10121b;--panel:#171b27;--panel2:#1d2230;--line:#41485b;--muted:#9299aa;--text:#e8e8e2;--lime:#c9f27b;--amber:#e7bd79;--cyan:#9bd7dc;--rose:#d9a0a4}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 50% 0%,#333449 0,transparent 44%),linear-gradient(180deg,#171925,#0d0f16 72%);font:13px/1.65 "Courier New",monospace}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.08) 4px)}
+    a{color:var(--lime)}a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+    .wrap{width:min(1120px,100%);margin:auto;padding:22px 20px 52px;position:relative;z-index:1}
+    .nav{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:.68rem;letter-spacing:.13em}
+    .nav a{text-decoration:none}.nav .back{color:var(--amber)}
+    .hero{padding:52px 0 28px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px}
+    .eyebrow{color:var(--cyan);font-size:.68rem;letter-spacing:.24em}
+    h1{font-size:clamp(2rem,6vw,4.5rem);line-height:.98;letter-spacing:.045em;margin:12px 0;color:#f0eee6;text-shadow:0 0 30px #9bd7dc20}
+    .intro{max-width:660px;color:#b9bdc8;font-size:.8rem;margin:14px 0 0}
+    .seal{width:100px;height:100px;border:1px solid #8b8a79;border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--amber);font-size:.58rem;letter-spacing:.12em;box-shadow:inset 0 0 25px #e7bd7910,0 0 30px #e7bd7910;transform:rotate(-9deg)}
+    .seal b{display:block;font-size:1.6rem;font-weight:normal;color:var(--lime)}
+    .ticker{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 14px;border:1px solid var(--line);background:#111520;color:var(--muted);font-size:.62rem;letter-spacing:.1em}
+    .ticker strong{color:var(--lime);font-weight:normal}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 13px}
+    .section-head h2{margin:0;font-size:.75rem;font-weight:normal;color:var(--cyan);letter-spacing:.18em}
+    .section-head span{font-size:.58rem;color:var(--muted)}
+    .city{display:grid;grid-template-columns:1fr 1.25fr 1fr;grid-template-rows:150px 190px 150px;gap:10px;padding:12px;border:1px solid var(--line);background:linear-gradient(135deg,#1b2030,#121622);box-shadow:0 22px 55px #0007;position:relative;overflow:hidden}
+    .city:before,.city:after{content:"";position:absolute;pointer-events:none;background:#737d8b20}
+    .city:before{height:1px;left:0;right:0;top:50%}.city:after{width:1px;top:0;bottom:0;left:50%}
+    .lot{position:relative;z-index:1;border:1px solid #50586a;background:linear-gradient(145deg,#282e3e,#191e2b);display:flex;flex-direction:column;justify-content:space-between;padding:14px;min-width:0;box-shadow:inset 0 0 24px #0003}
+    .lot:after{content:"";position:absolute;right:12px;top:12px;width:9px;height:9px;border:1px solid currentColor;border-radius:50%;opacity:.7}
+    .lot .code{font-size:.56rem;color:var(--muted);letter-spacing:.14em}
+    .lot h3{font-size:.88rem;line-height:1.2;font-weight:normal;margin:8px 0;color:var(--text);letter-spacing:.04em}
+    .lot p{font-size:.62rem;color:#aeb4c1;margin:0;max-width:34ch}
+    .lot .status{font-size:.55rem;letter-spacing:.12em;margin-top:12px;color:var(--amber)}
+    .lot a{display:inline-block;margin-top:12px;text-decoration:none;border-bottom:1px dotted var(--lime);font-size:.62rem;letter-spacing:.08em}
+    .archive{grid-column:2;grid-row:1/3;border-color:#71855f;background:linear-gradient(155deg,#303c34,#18241f 72%);color:var(--lime)}
+    .archive h3{font-size:1.1rem;color:#e9f5dc}.archive .status{color:var(--lime)}
+    .archive .monument{font-size:3rem;line-height:1;color:#c9f27b55;margin:auto;text-align:center;text-shadow:0 0 28px #c9f27b30}
+    .lost{grid-column:1;grid-row:1;color:var(--rose)}
+    .temporal{grid-column:3;grid-row:1;color:var(--cyan)}
+    .unfinished{grid-column:1;grid-row:2;color:var(--amber)}
+    .permits{grid-column:3;grid-row:2;color:var(--rose)}
+    .district-office{grid-column:1/4;grid-row:3;display:grid;grid-template-columns:1fr auto;align-items:center;background:linear-gradient(90deg,#24283a,#191d2a)}
+    .district-office h3{font-size:1rem}
+    .district-office .stamp{border:1px dashed #7c8292;padding:9px 12px;color:var(--amber);font-size:.58rem;letter-spacing:.1em;transform:rotate(-3deg)}
+    .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .directory article{border:1px solid var(--line);background:#151a26;padding:15px}
+    .directory h3{margin:0 0 5px;font-size:.72rem;font-weight:normal;color:var(--text);letter-spacing:.08em}
+    .directory p{margin:0;color:var(--muted);font-size:.63rem}
+    .directory .tag{display:inline-block;margin-top:10px;color:var(--amber);font-size:.55rem;letter-spacing:.12em}
+    .notice{margin-top:28px;padding:15px;border-left:2px solid var(--amber);background:#1a1c25;color:#b7bbc4;font-size:.68rem}
+    .notice strong{color:var(--amber);font-weight:normal}
+    footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.58rem;letter-spacing:.1em}
+    footer a{text-decoration:none}
+    @media(max-width:680px){.hero{grid-template-columns:1fr}.seal{display:none}.city{grid-template-columns:1fr 1fr;grid-template-rows:160px 190px 150px 150px 105px}.archive{grid-column:1/3;grid-row:1}.lost{grid-column:1;grid-row:2}.temporal{grid-column:2;grid-row:2}.unfinished{grid-column:1;grid-row:3}.permits{grid-column:2;grid-row:3}.district-office{grid-column:1/3;grid-row:4/6;display:flex;align-items:flex-start;justify-content:space-between;flex-direction:column}.directory{grid-template-columns:1fr}.hero{padding-top:38px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav"><a class="back" href="index.html">← ATLAS-CODED.NET</a><span>AFTERWEB CIVIC NETWORK // DISTRICT 00</span><a href="afterweb-building.html">AFTERWEB BUILDING ↗</a></nav>
+    <header class="hero">
+      <div><div class="eyebrow">AFTERWEB MUNICIPAL SYSTEM / ZONE 00</div><h1>THE<br>BUREAUCRATIC<br>DISTRICT</h1><p class="intro">A civic centre for the impossible, the unfiled, and the not-quite-deleted. Every phenomenon has a department. Every department has a form. Every form has a witness.</p></div>
+      <div class="seal"><div><b>§</b>OFFICE OF<br>EXISTENCE<br>AND OTHER MATTERS</div></div>
+    </header>
+    <div class="ticker"><span>PUBLIC ACCESS: <strong>LIMITED BUT POSSIBLE</strong></span><span>REALITY STATUS: <strong>UNDER REVIEW</strong></span><span>QUEUE: <strong>PLEASE TAKE A NUMBER</strong></span></div>
+    <div class="section-head"><h2>01 / DISTRICT PLAN</h2><span>NOT TO SCALE // SUBJECT TO REVISION</span></div>
+    <section class="city" aria-label="Bureaucratic District map">
+      <article class="lot lost"><span class="code">BUREAU 02 / LOST PROPERTY</span><div><h3>DEPARTMENT OF LOST THINGS</h3><p>Misplaced objects, forgotten names, keys to doors that no longer exist.</p><div class="status">FILE NOT YET ESTABLISHED</div></div></article>
+      <article class="lot archive"><span class="code">BUREAU 01 / EXISTENTIAL RECORDS</span><div class="monument" aria-hidden="true">∴</div><div><h3>ARCHIVE OF DELETED GODS</h3><p>Divine records, post-existence administration, restoration requests, and one suspiciously empty file.</p><div class="status">● ACTIVE FACILITY</div><a href="deleted-gods-archive.html">ENTER THE ARCHIVE ↗</a></div></article>
+      <article class="lot temporal"><span class="code">BUREAU 03 / TIMEKEEPING</span><div><h3>BUREAU OF TEMPORAL AFFAIRS</h3><p>Timeline discrepancies, unauthorized tomorrows, and events that happened twice.</p><div class="status">FILE NOT YET ESTABLISHED</div></div></article>
+      <article class="lot unfinished"><span class="code">BUREAU 04 / PENDING MATTERS</span><div><h3>OFFICE OF UNFINISHED BUSINESS</h3><p>Unsent letters, abandoned quests, promises still waiting in the hallway.</p><div class="status">FILE NOT YET ESTABLISHED</div></div></article>
+      <article class="lot permits"><span class="code">BUREAU 05 / SPECIAL PERMISSIONS</span><div><h3>DEPARTMENT OF IMPOSSIBLE PERMITS</h3><p>Applications for exceptions to the laws of physics, narrative, and common sense.</p><div class="status">FILE NOT YET ESTABLISHED</div></div></article>
+      <article class="lot district-office"><div><span class="code">CENTRAL ADMINISTRATION / BUILDING A</span><h3>OFFICE OF THE DISTRICT CLERK</h3><p>For routing, complaints, appeals, and questions about who authorized this district.</p></div><div class="stamp">NO MANAGER<br>ON RECORD</div></article>
+    </section>
+    <div class="section-head"><h2>02 / PUBLIC DIRECTORY</h2><span>SELECTED DEPARTMENTS</span></div>
+    <section class="directory">
+      <article><h3>01 — EXISTENTIAL RECORDS DIVISION</h3><p>Maintains the registry of entities whose existence has been revoked, suspended, or administratively disputed.</p><span class="tag">OPEN TO VISITORS / LEVEL 0</span></article>
+      <article><h3>02 — LOST THINGS & UNCLAIMED MATTERS</h3><p>Responsible for objects that vanish between one room and another, and memories with no registered owner.</p><span class="tag">OFFICE PENDING CONSTRUCTION</span></article>
+      <article><h3>03 — TEMPORAL COMPLIANCE</h3><p>Investigates paradoxes, calendar drift, unauthorized loops, and suspiciously familiar Mondays.</p><span class="tag">OFFICE PENDING CONSTRUCTION</span></article>
+      <article><h3>04 — IMPOSSIBLE PERMITS</h3><p>Processes requests for miracles, loopholes, exceptions, and temporary exemptions from causality.</p><span class="tag">OFFICE PENDING CONSTRUCTION</span></article>
+    </section>
+    <aside class="notice"><strong>NOTICE FROM THE DISTRICT CLERK:</strong> The Bureaucratic District is not responsible for any entity, deity, timeline, or memory that may become self-aware during routine processing. Please do not feed the filing cabinets.</aside>
+    <footer><span>THE BUREAUCRATIC DISTRICT // AFTERWEB ZONE 00</span><a href="index.html">RETURN TO ATLAS-CODED.NET ↗</a><span>ALL EXISTENCE IS SUBJECT TO ADMINISTRATIVE REVIEW.</span></footer>
+  </main>
+</body>
+</html>

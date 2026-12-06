@@ -211,6 +211,43 @@
   })();
   </script>
 
+
+  <!-- hidden municipal signal: five taps on the Atlas kicker reveal a district nobody listed -->
+  <div id="bureauSignal" role="status" aria-live="polite" style="position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-44%);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;width:min(340px,calc(100vw - 36px));padding:19px;border:1px solid rgba(201,242,123,.55);border-radius:12px;background:rgba(13,17,20,.96);color:#e8e8e2;text-align:center;font:11px/1.7 ui-monospace,monospace;letter-spacing:.08em;box-shadow:0 0 40px rgba(201,242,123,.15)">
+    <div style="color:#c9f27b;margin-bottom:8px">UNLISTED MUNICIPAL SIGNAL // 00</div>
+    <div style="margin-bottom:13px">A district has appeared where the map says there should be nothing.</div>
+    <a href="bureaucratic-district.html" style="display:inline-block;color:#c9f27b;text-decoration:none;border-bottom:1px dotted;padding-bottom:3px">REQUEST DISTRICT ACCESS ↗</a>
+  </div>
+  <script>
+  (() => {
+    const trigger = document.getElementById("kicker");
+    const signal = document.getElementById("bureauSignal");
+    if (!trigger || !signal) return;
+    let taps = 0;
+    let reset;
+    trigger.style.cursor = "help";
+    trigger.setAttribute("tabindex", "0");
+    trigger.setAttribute("role", "button");
+    trigger.setAttribute("aria-label", "A quiet administrative signal. Activate five times.");
+    const activate = () => {
+      taps++;
+      clearTimeout(reset);
+      reset = setTimeout(() => taps = 0, 2200);
+      if (taps >= 5) {
+        signal.style.opacity = "1";
+        signal.style.transform = "translate(-50%,-50%)";
+        signal.style.pointerEvents = "auto";
+        trigger.textContent = "ATLAS-CODED / MUNICIPAL SIGNAL FOUND";
+        taps = 0;
+      }
+    };
+    trigger.addEventListener("click", activate);
+    trigger.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activate(); }
+    });
+  })();
+  </script>
+
   <script src="script.js" defer></script>
 </body>
 </html>
