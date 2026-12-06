@@ -212,39 +212,36 @@
   </script>
 
 
-  <!-- hidden municipal signal: five taps on the Atlas kicker reveal a district nobody listed -->
-  <div id="bureauSignal" role="status" aria-live="polite" style="position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-44%);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;width:min(340px,calc(100vw - 36px));padding:19px;border:1px solid rgba(201,242,123,.55);border-radius:12px;background:rgba(13,17,20,.96);color:#e8e8e2;text-align:center;font:11px/1.7 ui-monospace,monospace;letter-spacing:.08em;box-shadow:0 0 40px rgba(201,242,123,.15)">
-    <div style="color:#c9f27b;margin-bottom:8px">UNLISTED MUNICIPAL SIGNAL // 00</div>
-    <div style="margin-bottom:13px">A district has appeared where the map says there should be nothing.</div>
-    <a href="bureaucratic-district.html" style="display:inline-block;color:#c9f27b;text-decoration:none;border-bottom:1px dotted;padding-bottom:3px">REQUEST DISTRICT ACCESS ↗</a>
-  </div>
+  <!-- alternate easter egg: the unfiled receipt -->
+  <button id="unfiledReceipt" type="button" aria-label="Inspect an unfiled receipt" title="Unfiled receipt" style="position:fixed;z-index:70;top:22px;right:24px;width:42px;height:42px;border:1px solid rgba(201,242,123,.42);border-radius:50%;background:rgba(13,17,20,.82);color:#c9f27b;font:18px Georgia,serif;cursor:pointer;box-shadow:0 0 18px rgba(201,242,123,.08);transition:transform .25s,border-color .25s,box-shadow .25s">§</button>
+  <section id="unfiledReceiptPanel" role="dialog" aria-modal="true" aria-labelledby="receiptTitle" aria-hidden="true" style="position:fixed;z-index:80;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;width:min(360px,calc(100vw - 36px));padding:22px 20px;border:1px solid rgba(201,242,123,.55);background:linear-gradient(145deg,rgba(22,27,28,.98),rgba(9,12,16,.98));color:#e8e8e2;text-align:center;font:11px/1.8 ui-monospace,monospace;letter-spacing:.07em;box-shadow:0 0 48px rgba(201,242,123,.13)">
+    <div style="color:#c9f27b;font-size:.65rem;letter-spacing:.2em;margin-bottom:12px">AFTERWEB MUNICIPAL SERVICES</div>
+    <h2 id="receiptTitle" style="font:normal 1.1rem Georgia,serif;letter-spacing:.08em;margin:0 0 12px">UNFILED RECEIPT № 000</h2>
+    <p style="color:#c3c7bd;margin:0 0 15px">One district was omitted from the map. The omission has now been acknowledged, but not explained.</p>
+    <a href="bureaucratic-district.html" style="display:inline-block;color:#c9f27b;text-decoration:none;border-bottom:1px dotted;padding-bottom:3px">CLAIM THE MISSING ADDRESS ↗</a>
+    <button id="closeReceipt" type="button" style="display:block;margin:18px auto 0;border:0;background:transparent;color:#929b91;font:10px ui-monospace,monospace;letter-spacing:.15em;cursor:pointer">CLOSE / FILE LATER</button>
+  </section>
   <script>
   (() => {
-    const trigger = document.getElementById("kicker");
-    const signal = document.getElementById("bureauSignal");
-    if (!trigger || !signal) return;
-    let taps = 0;
-    let reset;
-    trigger.style.cursor = "help";
-    trigger.setAttribute("tabindex", "0");
-    trigger.setAttribute("role", "button");
-    trigger.setAttribute("aria-label", "A quiet administrative signal. Activate five times.");
-    const activate = () => {
-      taps++;
-      clearTimeout(reset);
-      reset = setTimeout(() => taps = 0, 4500);
-      if (taps >= 5) {
-        signal.style.opacity = "1";
-        signal.style.transform = "translate(-50%,-50%)";
-        signal.style.pointerEvents = "auto";
-        trigger.textContent = "ATLAS-CODED / MUNICIPAL SIGNAL FOUND";
-        taps = 0;
-      }
+    const button = document.getElementById("unfiledReceipt");
+    const panel = document.getElementById("unfiledReceiptPanel");
+    const close = document.getElementById("closeReceipt");
+    if (!button || !panel || !close) return;
+    const setOpen = (open) => {
+      panel.style.opacity = open ? "1" : "0";
+      panel.style.transform = open ? "translate(-50%,-50%) scale(1)" : "translate(-50%,-46%) scale(.97)";
+      panel.style.pointerEvents = open ? "auto" : "none";
+      panel.setAttribute("aria-hidden", String(!open));
+      button.style.borderColor = open ? "rgba(201,242,123,.9)" : "rgba(201,242,123,.42)";
+      button.style.boxShadow = open ? "0 0 24px rgba(201,242,123,.22)" : "0 0 18px rgba(201,242,123,.08)";
+      if (open) close.focus();
+      else button.focus();
     };
-    trigger.addEventListener("click", activate);
-    trigger.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activate(); }
-    });
+    button.addEventListener("mouseenter", () => { button.style.transform = "scale(1.08)"; });
+    button.addEventListener("mouseleave", () => { button.style.transform = "scale(1)"; });
+    button.addEventListener("click", () => setOpen(true));
+    close.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") setOpen(false); });
   })();
   </script>
 
