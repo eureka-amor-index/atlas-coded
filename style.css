@@ -117,6 +117,8 @@ button {
 }
 
 .kicker {
+  display: inline-block;
+  pointer-events: auto;
   margin: 0 0 clamp(12px, 2.4vw, 20px);
   color: rgba(246, 238, 255, 0.88);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
