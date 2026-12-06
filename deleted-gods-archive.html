@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100b">
+  <title>ARCHIVE OF DELETED GODS // Existential Records Division</title>
+  <meta name="description" content="The Afterweb's divine records network. Search deleted entities, review restoration requests, and inspect records that should no longer exist.">
+  <link rel="canonical" href="https://atlas-coded.net/deleted-gods-archive.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ARCHIVE OF DELETED GODS // Afterweb">
+  <meta property="og:description" content="Deletion is not extinction. The divine records network is accepting access requests.">
+  <meta property="og:url" content="https://atlas-coded.net/deleted-gods-archive.html">
+  <meta property="og:image" content="https://atlas-coded.net/og-image.png">
+  <meta property="og:site_name" content="ATLAS-CODED.NET // AFTERWEB">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ARCHIVE OF DELETED GODS // Afterweb">
+  <meta name="twitter:description" content="Deletion is not extinction. The divine records network is accepting access requests.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b08;
+      --panel: #0c1510;
+      --panel-2: #101d15;
+      --line: #294333;
+      --line-bright: #42664c;
+      --text: #dce9dc;
+      --muted: #829887;
+      --green: #a5ffb8;
+      --mint: #74e0a0;
+      --amber: #edc77a;
+      --red: #e98578;
+      --shadow: rgba(0, 0, 0, .48);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(56, 112, 69, .19), transparent 48%),
+        linear-gradient(180deg, #0a110c, var(--bg) 68%);
+      font: 13px/1.65 "Courier New", monospace;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: .13;
+      background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(185,255,199,.07) 4px);
+    }
+    a { color: var(--green); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    .shell { width: min(1180px, 100%); margin: 0 auto; padding: 22px 20px 48px; position: relative; z-index: 1; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-bottom:15px; border-bottom:1px solid var(--line); }
+    .topbar a { text-decoration:none; font-size:.72rem; letter-spacing:.1em; }
+    .topbar .back { color:var(--amber); }
+    .topbar .system-tag { color:var(--muted); font-size:.66rem; letter-spacing:.15em; }
+    .masthead { display:grid; grid-template-columns:1fr auto; align-items:end; gap:20px; padding:38px 0 25px; }
+    .eyebrow { color:var(--mint); font-size:.68rem; letter-spacing:.22em; }
+    h1 { margin:9px 0 5px; color:#e5f2e4; font-size:clamp(1.8rem,5vw,3.7rem); line-height:1.08; letter-spacing:.07em; text-shadow:0 0 24px rgba(165,255,184,.13); }
+    .subtitle { margin:0; color:var(--muted); font-size:.8rem; letter-spacing:.07em; }
+    .seal { width:82px; height:82px; border:1px solid var(--line-bright); border-radius:50%; display:grid; place-items:center; color:var(--amber); text-align:center; font-size:.55rem; line-height:1.4; letter-spacing:.12em; box-shadow:inset 0 0 22px rgba(165,255,184,.05),0 0 25px rgba(165,255,184,.05); }
+    .seal span { display:block; font-size:1.3rem; color:var(--green); }
+    .status-strip { display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--line); background:rgba(8,15,10,.82); margin-bottom:18px; }
+    .status-cell { flex:1 1 150px; padding:10px 13px; border-right:1px solid var(--line); min-width:0; }
+    .status-cell:last-child { border-right:0; }
+    .status-label { display:block; color:var(--muted); font-size:.58rem; letter-spacing:.16em; }
+    .status-value { display:block; margin-top:3px; color:var(--green); font-size:.75rem; letter-spacing:.08em; }
+    .status-value.amber { color:var(--amber); }
+    .led { display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; background:var(--green); box-shadow:0 0 9px var(--green); }
+    .layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr); gap:16px; align-items:start; }
+    .panel { border:1px solid var(--line); background:linear-gradient(145deg,rgba(15,27,19,.97),rgba(7,13,9,.97)); box-shadow:0 18px 45px var(--shadow); }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 15px; border-bottom:1px solid var(--line); background:rgba(20,36,24,.48); }
+    .panel-head h2 { margin:0; color:var(--green); font-size:.72rem; font-weight:normal; letter-spacing:.16em; }
+    .panel-head small { color:var(--muted); font-size:.6rem; letter-spacing:.08em; }
+    .records-tools { display:flex; gap:8px; padding:13px 14px; border-bottom:1px solid var(--line); }
+    .records-tools input { flex:1; min-width:0; border:1px solid var(--line-bright); padding:10px 11px; color:var(--text); background:#070d09; }
+    .records-tools input::placeholder { color:#657969; }
+    .records-tools button,.action { border:1px solid var(--line-bright); padding:9px 12px; color:var(--green); background:#102016; font-size:.65rem; letter-spacing:.08em; }
+    .records-tools button:hover,.action:hover { border-color:var(--green); background:#172b1d; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; text-align:left; font-size:.68rem; }
+    th { color:var(--muted); font-weight:normal; font-size:.57rem; letter-spacing:.12em; padding:11px 12px; background:#09110b; white-space:nowrap; }
+    td { padding:12px; border-top:1px solid rgba(41,67,51,.68); vertical-align:middle; }
+    tbody tr { transition:background .18s ease; }
+    tbody tr:hover { background:rgba(165,255,184,.045); }
+    .entity-id { color:var(--amber); white-space:nowrap; }
+    .entity-name { display:block; color:var(--text); }
+    .entity-domain { display:block; color:var(--muted); font-size:.59rem; margin-top:2px; }
+    .state { display:inline-block; padding:3px 6px; border:1px solid currentColor; font-size:.55rem; letter-spacing:.08em; white-space:nowrap; }
+    .state.deleted { color:#d58a7d; }
+    .state.dormant { color:var(--amber); }
+    .state.unclaimed { color:#8ec8dc; }
+    .open-record { border:0; padding:4px 0; color:var(--green); background:none; text-decoration:underline dotted; font-size:.63rem; }
+    .empty { display:none; padding:22px 14px; color:var(--muted); text-align:center; }
+    .record-detail { display:none; margin:0 14px 14px; padding:14px; border:1px dashed var(--line-bright); background:rgba(3,8,5,.65); }
+    .record-detail.visible { display:block; }
+    .detail-title { color:var(--amber); letter-spacing:.12em; font-size:.68rem; margin-bottom:8px; }
+    .detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 18px; }
+    .detail-grid div { color:var(--muted); font-size:.62rem; }
+    .detail-grid strong { display:block; color:var(--text); font-weight:normal; margin-top:2px; }
+    .right-column { display:grid; gap:16px; }
+    .feed { padding:5px 14px 12px; }
+    .feed-item { display:grid; grid-template-columns:62px 1fr; gap:10px; padding:11px 0; border-bottom:1px solid rgba(41,67,51,.6); font-size:.66rem; }
+    .feed-item:last-child { border-bottom:0; }
+    .feed-time { color:var(--amber); font-size:.58rem; }
+    .feed-copy { color:#b5c7b7; }
+    .feed-copy strong { display:block; color:var(--green); font-weight:normal; margin-bottom:3px; letter-spacing:.04em; }
+    .feed-item.anomaly .feed-copy strong { color:var(--amber); }
+    .request-body { padding:14px; }
+    .request-body p { margin:0 0 12px; color:#aabdab; font-size:.68rem; }
+    .request-meta { color:var(--muted); font-size:.58rem; margin:0 0 12px; }
+    .request-result { min-height:42px; padding:10px; margin-top:11px; border:1px dashed var(--line); color:var(--muted); background:#080f0a; font-size:.63rem; line-height:1.6; }
+    .request-result strong { color:var(--amber); font-weight:normal; }
+    .terminal { margin-top:16px; border:1px solid #3d4c36; background:#050a06; box-shadow:inset 0 0 28px rgba(88,166,93,.06); }
+    .terminal-head { padding:8px 11px; border-bottom:1px solid #273b2b; color:#8eaa91; font-size:.58rem; letter-spacing:.12em; }
+    .terminal-body { min-height:82px; padding:11px; color:#91c69a; font-size:.63rem; line-height:1.8; }
+    .terminal-body p { margin:0; }
+    .terminal-body .dim { color:#647d68; }
+    .terminal-body .warning { color:var(--amber); }
+    .terminal-body .ghost-line { color:#b7d7b9; opacity:.9; }
+    .footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:23px; padding-top:14px; border-top:1px solid var(--line); color:#657969; font-size:.6rem; letter-spacing:.08em; }
+    .footer a { color:var(--mint); text-decoration:none; }
+    .fineprint { color:#536858; text-align:center; font-size:.57rem; margin:17px auto 0; }
+    .glitch { animation:glitch .42s steps(2,end) 1; }
+    @keyframes glitch { 0%,100%{transform:none;filter:none} 25%{transform:translateX(2px);filter:hue-rotate(20deg)} 50%{transform:translateX(-2px);filter:brightness(1.7)} 75%{transform:translateX(1px);filter:contrast(1.4)} }
+    @media(max-width:780px) { .layout{grid-template-columns:1fr}.right-column{grid-template-columns:repeat(2,minmax(0,1fr))} }
+    @media(max-width:560px) {
+      .shell{padding:15px 12px 35px}.masthead{padding:30px 0 20px}.seal{width:64px;height:64px;font-size:.47rem}
+      .right-column{grid-template-columns:1fr}.status-cell{flex-basis:50%}.status-cell:nth-child(2){border-right:0}
+      .records-tools{flex-wrap:wrap}.records-tools input{flex-basis:100%}
+      table{min-width:620px}.detail-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:1ms!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar" aria-label="Archive navigation">
+      <a class="back" href="afterweb-building.html">← AFTERWEB BUILDING</a>
+      <span class="system-tag">AFTERWEB INTRANET // EXISTENTIAL RECORDS DIVISION</span>
+      <a href="index.html">ATLAS-CODED.NET ↗</a>
+    </nav>
+
+    <header class="masthead">
+      <div>
+        <div class="eyebrow">DIVINE RECORDS NETWORK / TERMINAL 07</div>
+        <h1>ARCHIVE OF<br>DELETED GODS</h1>
+        <p class="subtitle">ENTITY REGISTRY · POST-EXISTENCE ADMINISTRATION · EST. UNKNOWN</p>
+      </div>
+      <div class="seal" aria-label="Official archive seal"><div><span>∴</span>DIVINE<br>RECORDS<br>OFFICIAL</div></div>
+    </header>
+
+    <section class="status-strip" aria-label="System status">
+      <div class="status-cell"><span class="status-label">NETWORK</span><span class="status-value"><i class="led"></i>CONNECTED</span></div>
+      <div class="status-cell"><span class="status-label">REGISTRY INDEX</span><span class="status-value">8,441,092 RECORDS</span></div>
+      <div class="status-cell"><span class="status-label">RESTORATION QUEUE</span><span class="status-value amber">17 PENDING</span></div>
+      <div class="status-cell"><span class="status-label">SYSTEM INTEGRITY</span><span class="status-value" id="integrity">99.98% / NOMINAL</span></div>
+    </section>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="registryHeading">
+        <div class="panel-head"><h2 id="registryHeading">01 / ENTITY REGISTRY</h2><small>AUTHORIZED INDEX // READ ONLY</small></div>
+        <div class="records-tools">
+          <input id="recordSearch" type="search" placeholder="Search by entity, domain or ID..." aria-label="Search entity records">
+          <button id="searchButton" type="button">SEARCH INDEX</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ENTITY ID</th><th>REGISTERED NAME / DOMAIN</th><th>STATUS</th><th>FILE</th></tr></thead>
+            <tbody id="recordRows">
+              <tr data-search="g 001 saint of lost keys thresholds doors small lost things"><td class="entity-id">G-001</td><td><span class="entity-name">Saint of Lost Keys</span><span class="entity-domain">Thresholds / misplaced objects</span></td><td><span class="state dormant">DORMANT</span></td><td><button class="open-record" data-record="G-001">OPEN FILE ↗</button></td></tr>
+              <tr data-search="g 014 the last lighthouse navigation forgotten coastlines"><td class="entity-id">G-014</td><td><span class="entity-name">The Last Lighthouse</span><span class="entity-domain">Navigation / forgotten coastlines</span></td><td><span class="state deleted">DELETED</span></td><td><button class="open-record" data-record="G-014">OPEN FILE ↗</button></td></tr>
+              <tr data-search="g 027 keeper of unfinished songs echoes abandoned melodies"><td class="entity-id">G-027</td><td><span class="entity-name">Keeper of Unfinished Songs</span><span class="entity-domain">Echoes / abandoned melodies</span></td><td><span class="state unclaimed">UNCLAIMED</span></td><td><button class="open-record" data-record="G-027">OPEN FILE ↗</button></td></tr>
+              <tr data-search="g 103 the little weather god local storms window rain"><td class="entity-id">G-103</td><td><span class="entity-name">The Little Weather God</span><span class="entity-domain">Domestic weather / window rain</span></td><td><span class="state dormant">DORMANT</span></td><td><button class="open-record" data-record="G-103">OPEN FILE ↗</button></td></tr>
+              <tr data-search="g 208 patron of roads not taken alternate routes decisions"><td class="entity-id">G-208</td><td><span class="entity-name">Patron of Roads Not Taken</span><span class="entity-domain">Alternate routes / unchosen decisions</span></td><td><span class="state deleted">DELETED</span></td><td><button class="open-record" data-record="G-208">OPEN FILE ↗</button></td></tr>
+              <tr data-search="g 311 the moth archivist paper dust marginalia"><td class="entity-id">G-311</td><td><span class="entity-name">The Moth Archivist</span><span class="entity-domain">Paper / dust / marginalia</span></td><td><span class="state unclaimed">UNCLAIMED</span></td><td><button class="open-record" data-record="G-311">OPEN FILE ↗</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty" id="emptyState">NO MATCHING ENTITY. The index contains no record matching that query.</div>
+        <section class="record-detail" id="recordDetail" aria-live="polite">
+          <div class="detail-title" id="detailTitle">RECORD PREVIEW</div>
+          <div class="detail-grid" id="detailGrid"></div>
+        </section>
+      </section>
+
+      <aside class="right-column">
+        <section class="panel" aria-labelledby="activityHeading">
+          <div class="panel-head"><h2 id="activityHeading">02 / ACTIVITY LOG</h2><small>LIVE FEED</small></div>
+          <div class="feed" id="activityFeed">
+            <div class="feed-item"><span class="feed-time">14:02:11</span><div class="feed-copy"><strong>INDEX RECONCILED</strong>Six entity records returned to standard order.</div></div>
+            <div class="feed-item"><span class="feed-time">13:48:06</span><div class="feed-copy"><strong>QUEUE UPDATED</strong>One restoration request moved to review.</div></div>
+            <div class="feed-item"><span class="feed-time">13:47:59</span><div class="feed-copy"><strong>NOTICE</strong>Unclaimed entities remain outside restoration eligibility.</div></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="requestHeading">
+          <div class="panel-head"><h2 id="requestHeading">03 / ACCESS REQUEST</h2><small>FORM AR-09</small></div>
+          <div class="request-body">
+            <p>Request temporary access to a sealed divine record. All requests are logged and reviewed by the Records Office.</p>
+            <div class="request-meta">CLEARANCE REQUIRED: ARCHIVE VISITOR / LEVEL 0</div>
+            <button class="action" id="requestAccess" type="button">SUBMIT ACCESS REQUEST</button>
+            <div class="request-result" id="requestResult" role="status" aria-live="polite">No active request. Awaiting operator input.</div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="terminal" aria-label="System terminal">
+      <div class="terminal-head">DIVINE RECORDS NETWORK // SYSTEM OUTPUT</div>
+      <div class="terminal-body" id="terminalOutput" aria-live="polite">
+        <p>DRN/07 :: SESSION ESTABLISHED</p>
+        <p class="dim">Welcome, archive visitor. Please do not attempt to contact deleted entities directly.</p>
+        <p class="dim">All records are maintained for administrative purposes only.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>ARCHIVE OF DELETED GODS // EXISTENTIAL RECORDS DIVISION</span>
+      <a href="afterweb-building.html">RETURN TO BUILDING ↗</a>
+      <span>DELETION IS NOT EXTINCTION.</span>
+    </footer>
+    <p class="fineprint">This terminal is an internal archive interface. Unauthorized restoration attempts may be recorded.</p>
+  </main>
+
+  <script>
+    (() => {
+      const records = {
+        "G-001": { name:"Saint of Lost Keys", domain:"Thresholds / misplaced objects", origin:"A domestic universe, sector 4B", deletion:"Voluntary withdrawal / date unavailable", status:"DORMANT", note:"The entity continues to receive offerings of spare keys. No active worship has been detected." },
+        "G-014": { name:"The Last Lighthouse", domain:"Navigation / forgotten coastlines", origin:"Pelagic timeline 08", deletion:"Universe decommissioned", status:"DELETED", note:"A light signal was logged 19 years after the coastline ceased to exist." },
+        "G-027": { name:"Keeper of Unfinished Songs", domain:"Echoes / abandoned melodies", origin:"Unindexed audio dimension", deletion:"No deletion certificate located", status:"UNCLAIMED", note:"Several unfinished melodies remain attached to this record." },
+        "G-103": { name:"The Little Weather God", domain:"Domestic weather / window rain", origin:"Household pantheon, northern window", deletion:"Worship discontinued", status:"DORMANT", note:"Rain has been reported indoors during clear weather. Reports remain unverified." },
+        "G-208": { name:"Patron of Roads Not Taken", domain:"Alternate routes / unchosen decisions", origin:"Branching timeline cluster", deletion:"Timeline consolidation", status:"DELETED", note:"A route marker reappeared on a road that was never built." },
+        "G-311": { name:"The Moth Archivist", domain:"Paper / dust / marginalia", origin:"Library-world 3 / lower stacks", deletion:"Custodial transfer incomplete", status:"UNCLAIMED", note:"Annotations continue to appear in closed volumes." }
+      };
+      const search = document.getElementById("recordSearch");
+      const rows = [...document.querySelectorAll("#recordRows tr")];
+      const empty = document.getElementById("emptyState");
+      const detail = document.getElementById("recordDetail");
+      const detailTitle = document.getElementById("detailTitle");
+      const detailGrid = document.getElementById("detailGrid");
+      const terminal = document.getElementById("terminalOutput");
+      const feed = document.getElementById("activityFeed");
+      const requestResult = document.getElementById("requestResult");
+      let requestCount = 0;
+
+      function output(lines) {
+        terminal.replaceChildren();
+        lines.forEach((line, index) => {
+          const p = document.createElement("p");
+          p.textContent = line;
+          if (index > 0) p.className = index === lines.length - 1 ? "warning" : "dim";
+          terminal.append(p);
+        });
+      }
+      function filterRecords() {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+        rows.forEach(row => {
+          const match = !query || row.dataset.search.includes(query);
+          row.hidden = !match;
+          if (match) visible++;
+        });
+        empty.style.display = visible ? "none" : "block";
+        if (query) output(["INDEX QUERY // " + query.toUpperCase(), visible + " MATCHING RECORD(S) RETURNED.", "No other records are available in this view."]);
+      }
+      document.getElementById("searchButton").addEventListener("click", filterRecords);
+      search.addEventListener("keydown", event => { if (event.key === "Enter") filterRecords(); });
+      search.addEventListener("input", () => { if (!search.value.trim()) { rows.forEach(row => row.hidden = false); empty.style.display = "none"; } });
+
+      document.querySelectorAll("[data-record]").forEach(button => {
+        button.addEventListener("click", () => {
+          const id = button.dataset.record;
+          const record = records[id];
+          detailTitle.textContent = "SEALED FILE // " + id;
+          detailGrid.replaceChildren();
+          [["REGISTERED NAME",record.name],["DOMAIN",record.domain],["ORIGIN",record.origin],["DELETION RECORD",record.deletion],["CURRENT STATUS",record.status],["FIELD NOTE",record.note]].forEach(([label,value]) => {
+            const cell = document.createElement("div");
+            const strong = document.createElement("strong");
+            cell.textContent = label;
+            strong.textContent = value;
+            cell.append(strong);
+            detailGrid.append(cell);
+          });
+          detail.classList.add("visible");
+          output(["FILE OPENED // " + id, "Access logged. Record contents are read-only.", "Please report any discrepancies to the Records Office."]);
+          if (id === "G-014") addAnomaly("SIGNAL RECEIVED FROM DECOMMISSIONED COASTLINE", "The lighthouse is transmitting again.");
+        });
+      });
+
+      function addAnomaly(title, message) {
+        const item = document.createElement("div");
+        item.className = "feed-item anomaly";
+        const time = document.createElement("span");
+        time.className = "feed-time";
+        time.textContent = "NOW";
+        const copy = document.createElement("div");
+        copy.className = "feed-copy";
+        const strong = document.createElement("strong");
+        strong.textContent = title;
+        copy.append(strong, document.createTextNode(message));
+        item.append(time, copy);
+        feed.prepend(item);
+        document.body.classList.remove("glitch");
+        void document.body.offsetWidth;
+        document.body.classList.add("glitch");
+      }
+
+      document.getElementById("requestAccess").addEventListener("click", () => {
+        requestCount++;
+        if (requestCount === 1) {
+          requestResult.innerHTML = "<strong>REQUEST AR-09-001 RECEIVED.</strong><br>Pending review. Estimated response: unavailable.";
+          output(["ACCESS REQUEST TRANSMITTED", "Request AR-09-001 entered the review queue.", "Thank you for your patience."]);
+        } else if (requestCount === 2) {
+          requestResult.innerHTML = "<strong>REQUEST STATUS CHANGED.</strong><br>Your request was approved before it was submitted.";
+          addAnomaly("QUEUE EVENT // UNAUTHORIZED APPROVAL", "One request was approved without a reviewer signature.");
+          output(["QUEUE UPDATE // AR-09-001", "Approval timestamp precedes submission timestamp.", "This discrepancy has been noted."]);
+        } else {
+          requestResult.innerHTML = "<strong>NOTICE FROM RECORDS OFFICE.</strong><br>Please stop submitting requests. We can hear the terminal.";
+          addAnomaly("OPERATOR MESSAGE // UNSOLICITED", "Please stop asking. We are trying to keep it asleep.");
+          output(["SYSTEM NOTICE", "This request has been closed.", "There is no one else in this office."]);
+          document.getElementById("integrity").textContent = "99.97% / NOMINAL";
+        }
+      });
+
+      // A deliberately quiet anomaly: the registry contains one record the index refuses to list.
+      let queriedZero = false;
+      search.addEventListener("change", () => {
+        if (search.value.trim() === "G-000" && !queriedZero) {
+          queriedZero = true;
+          output(["QUERY RECEIVED // G-000", "NO RECORD FOUND.", "The archive has no first entity."]);
+          addAnomaly("INDEX NOTICE", "A blank record was opened from another session.");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
