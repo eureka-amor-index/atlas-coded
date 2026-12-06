@@ -232,7 +232,7 @@
     const activate = () => {
       taps++;
       clearTimeout(reset);
-      reset = setTimeout(() => taps = 0, 2200);
+      reset = setTimeout(() => taps = 0, 4500);
       if (taps >= 5) {
         signal.style.opacity = "1";
         signal.style.transform = "translate(-50%,-50%)";
