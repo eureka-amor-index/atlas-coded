@@ -161,6 +161,8 @@
 
   function setLore(loreLines) {
     if (loreDeck) {
+      // Preserve the secret Playground door while refreshing the rotating lore.
+      const playgroundDoor = loreDeck.querySelector(".playground-door");
       loreDeck.replaceChildren();
 
       loreLines.forEach((line) => {
@@ -168,6 +170,8 @@
         span.textContent = line;
         loreDeck.appendChild(span);
       });
+
+      if (playgroundDoor) loreDeck.appendChild(playgroundDoor);
     }
 
     if (robotLore) {
