@@ -528,3 +528,41 @@ textarea:focus-visible {
     transition-duration: 1ms !important;
   }
 }
+
+
+/* SECRET DOOR // ATLAS PLAYGROUND */
+.lore-deck .playground-door {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(199, 243, 107, 0.58);
+  border-radius: 999px;
+  background: rgba(12, 20, 15, 0.78);
+  color: #d8f6a0;
+  text-decoration: none;
+  font-size: clamp(0.54rem, 1.15vw, 0.68rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-align: right;
+  text-shadow: 0 0 14px rgba(199, 243, 107, 0.28);
+  box-shadow: 0 0 18px rgba(199, 243, 107, 0.08);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.lore-deck .playground-door:hover,
+.lore-deck .playground-door:focus-visible {
+  background: rgba(35, 51, 29, 0.94);
+  border-color: #d8f6a0;
+  box-shadow: 0 0 22px rgba(199, 243, 107, 0.22);
+  transform: translateX(-3px);
+  outline: none;
+}
+.lore-deck .playground-door .door-arrow {
+  color: #c7f36b;
+  font-size: 1.1em;
+}
