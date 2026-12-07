@@ -11,6 +11,65 @@
   const loreDeck = document.querySelector("#loreDeck");
   const robotLore = document.querySelector("#robotLore");
 
+  /*
+    ATLAS.EXE // AFTER-HOURS MAINTENANCE CHANNEL
+    Homepage-only console entrance to the Atlas Lab.
+  */
+  const atlasConsole = Object.freeze({
+    help() {
+      console.log(
+        "%cATLAS.EXE // AVAILABLE COMMANDS%c\n" +
+        "atlas.help()   — list the maintenance commands\n" +
+        "atlas.status() — read the homepage signal\n" +
+        "atlas.where()  — request a directional hint\n" +
+        "atlas.knock()  — knock on the lab door",
+        "color:#c59cff;font-weight:bold",
+        "color:inherit"
+      );
+    },
+    status() {
+      console.log(
+        "%c[ HOMEPAGE SIGNAL: ONLINE ]%c\nLAB DOOR: SEALED\nCURIOSITY: DETECTED",
+        "color:#b89aff;font-weight:bold",
+        "color:inherit"
+      );
+    },
+    where() {
+      console.log(
+        "%cThe lab is not on the map.%c\nIt answers to a knock.",
+        "color:#f0c96a;font-weight:bold",
+        "color:inherit"
+      );
+    },
+    knock() {
+      console.log(
+        "%c[KNOCK RECEIVED]%c\nDoorway unsealed. Follow the signal...",
+        "color:#b89aff;font-weight:bold",
+        "color:inherit"
+      );
+      window.location.assign("atlas-lab.html");
+    }
+  });
+
+  Object.defineProperty(window, "atlas", {
+    value: atlasConsole,
+    configurable: false,
+    writable: false
+  });
+
+  console.log(
+    "%cATLAS.EXE // CONSOLE CHANNEL OPEN%c\n\n" +
+    "Oh. You found the maintenance window.\n\n" +
+    "This interface was not designed for visitors.\n" +
+    "But curiosity is a valid credential.\n\n" +
+    "[SIGNAL RECEIVED]\nA little machine left something for you.\n\n" +
+    "Type %catlas.help()%c to see what answers.",
+    "color:#c59cff;font-weight:bold;letter-spacing:.08em",
+    "color:inherit",
+    "color:#f0c96a;font-weight:bold",
+    "color:inherit"
+  );
+
   if (!poster) return;
 
   const states = [
