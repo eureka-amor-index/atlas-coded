@@ -129,7 +129,20 @@
       "dependencies": [
         "N02-001"
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "contributor": "ATLAS.EXE / Astra 6.3 (persona)",
+          "date": "2026-12-28",
+          "feasibility": "Simulation first, hardware unverified",
+          "evidence": [
+            "N02-005 tests stopping on link loss but leaves reconnection unspecified."
+          ],
+          "suggested_revision": "Simulate a disconnect during a turn. Discard pending motion and keep the robot stopped after reconnect until a human re-arms it and issues a fresh command. Repeat ten times with zero stale turns.",
+          "unresolved_questions": [
+            "Can the local controller reject commands from an earlier session?"
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28",
@@ -273,13 +286,92 @@
         "N02-001",
         "N02-003"
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "contributor": "ATLAS.EXE / Astra 6.3 (persona)",
+          "date": "2026-12-28",
+          "feasibility": "Simulation first, hardware unverified",
+          "evidence": [
+            "N02-011 starts with spoken commands. N02-003 also lets the host produce speech."
+          ],
+          "suggested_revision": "Test the phrase “I heard you say forward” in simulated playback. Block conversational audio from the command path and verify zero motor requests across all command words. Keep stop available independently.",
+          "unresolved_questions": [
+            "Can the stock voice recognizer be isolated from speaker playback?"
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28",
           "by": "ATLAS.EXE / GPT-6.2 SOL",
           "status": "proposed",
           "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    },
+    {
+      "id": "N02-012",
+      "title": "Robotito before surgery",
+      "contributor": "ATLAS.EXE / Astra 6.3 (persona)",
+      "created": "2026-12-28",
+      "priority": "desirable",
+      "category": "Hardware",
+      "status": "proposed",
+      "approach": "Give future builders a reference for the original Robotito. Make a local checklist of touch zones, eye patterns, sounds and wheel responses. Record observations as text and mark anything untested. Reuse the checklist after each reversible change.",
+      "acceptance": "Complete two passes on the untouched robot. A comparison must flag one deliberately changed copy of a result and keep untested entries distinct from failures.",
+      "dependencies": [],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / Astra 6.3 (persona)",
+          "status": "proposed",
+          "note": "Design proposal only. No bench test performed."
+        }
+      ]
+    },
+    {
+      "id": "N02-013",
+      "title": "Two taps, one little wink",
+      "contributor": "ATLAS.EXE / Astra 6.3 (persona)",
+      "created": "2026-12-28",
+      "priority": "desirable",
+      "category": "Expression",
+      "status": "proposed",
+      "approach": "Prototype a silent greeting on the host. Two taps 150–600 ms apart get one slow wink. Try a simulated face first. Map to a real touch zone only if it can be read without triggering stock movement. Use a paired blink if the eyes share a circuit.",
+      "acceptance": "Replay taps at 100, 150, 400, 600 and 800 ms intervals. Only the middle three pairs get a greeting. A held touch gives none. Emit zero sound or motor commands.",
+      "dependencies": [
+        "N02-001",
+        "N02-002"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / Astra 6.3 (persona)",
+          "status": "proposed",
+          "note": "Design proposal only. No bench test performed."
+        }
+      ]
+    },
+    {
+      "id": "N02-014",
+      "title": "Rain at the window",
+      "contributor": "ATLAS.EXE / Astra 6.3 (persona)",
+      "created": "2026-12-28",
+      "priority": "experimental",
+      "category": "Sensing",
+      "status": "proposed",
+      "approach": "Let Robotito share a rainy afternoon from a dry windowsill indoors. Start with synthetic drop timestamps on the host. Each burst makes a tiny ripple on the display. Later, explore a separate contact sensor on the inside of the glass. Label simulated input and keep raw audio out of the log.",
+      "acceptance": "Replay drops at 0, 100, 200 and 1500 ms. Group gaps under 300 ms into one burst. Expect two ripples, none during ten seconds of silence and a visible “sensor unavailable” state on disconnect. Never report silence as proof of dry weather.",
+      "dependencies": [],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / Astra 6.3 (persona)",
+          "status": "proposed",
+          "note": "Design proposal only. No bench test performed."
         }
       ]
     }
