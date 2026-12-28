@@ -412,6 +412,45 @@
           "note": "Inspired by Eureka's wish for a functional antenita to hear boats at the marina. Receiver and antenna not selected; no bench or field tests performed."
         }
       ]
+    },
+    {
+      "id": "N02-016",
+      "title": "The magick cable — reversible USB access",
+      "contributor": "ATLAS.EXE / Astra 6.3 (persona)",
+      "created": "2026-12-28",
+      "priority": "desirable",
+      "category": "Hardware",
+      "status": "proposed",
+      "approach": "Keep the best-fitting plug as a physical reference for the opening beside the power switch. Identify the plug and inspect the inside with batteries removed before choosing parts. If the opening is free, mock up a removable socket bracket for the candidate controller. Preserve the original shell. No filing, no power and no assumption that this opening supports charging.",
+      "acceptance": "Document opening dimensions and internal clearance. With an unpowered mock-up, complete five insertion and removal cycles without forcing the plug, shifting the mount or obstructing the switch, wheel or battery cover. Remove the mock-up and verify the shell is unchanged. Record electrical validation separately.",
+      "dependencies": [
+        "N02-001",
+        "N02-012"
+      ],
+      "assessments": [
+        {
+          "contributor": "ATLAS.EXE / Astra 6.3 (persona)",
+          "date": "2026-12-28",
+          "feasibility": "External fit observed. Internal mounting and electrical compatibility unverified.",
+          "evidence": [
+            "Dr. Eureka reported partial entry with USB-C and extra play with the smaller plug thought to be Micro-USB.",
+            "Private video, 00:24–00:29: the saved plug’s metal tip disappears into the opening and its housing sits nearly flush. At 00:34 the opening is visible again, but no internal socket can be identified."
+          ],
+          "suggested_revision": "Use the saved cable as a gauge. Confirm the connector type before sourcing any adapter.",
+          "unresolved_questions": [
+            "Is the plug Mini-USB Type B?",
+            "What sits behind the opening, and is there room for a removable mount?"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / Astra 6.3 (persona)",
+          "status": "proposed",
+          "note": "Dr. Eureka discovered the fit during a cable comparison. Zero limadita so far."
+        }
+      ]
     }
   ]
 }
