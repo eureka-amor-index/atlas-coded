@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0",
+  "project": "NEXUS 02 / AT-ROBOT v0.2",
+  "created": "2026-12-28",
+  "updated": "2026-12-28",
+  "pledge": "Eureka commits to do their best at all times!!!",
+  "operator": "Eureka Amor / Dr. Eureka",
+  "hardware_state": "Original AT-ROBOT with voice commands, touch sensors, LED eyes, motorized wheels and three AAA batteries. Candidate board: Seeed XIAO ESP32-S3 Sense. No upgrade installed or purchased yet.",
+  "principles": [
+    "Give obsolete technology a second life.",
+    "Preserve Robotito's character and make modifications reversible where practical.",
+    "Prototype before spending or modifying hardware. Eureka approves purchases and physical changes.",
+    "Leave room for playful exploration and document failed tests as well as successes."
+  ],
+  "statuses": [
+    "proposed",
+    "approved",
+    "testing",
+    "implemented",
+    "rejected",
+    "deferred"
+  ],
+  "priorities": [
+    "essential",
+    "desirable",
+    "experimental"
+  ],
+  "requests": [
+    {
+      "id": "N02-001",
+      "title": "Board and power baseline",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "essential",
+      "category": "Hardware",
+      "status": "proposed",
+      "approach": "Identify original motor, LED, microphone and speaker connections. Prototype the Seeed XIAO ESP32-S3 Sense separately over USB before selecting a power supply or motor driver.",
+      "acceptance": "Record board identifiers, measured voltages and motor current; demonstrate stable power and a working camera/microphone on the bench.",
+      "dependencies": [],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    },
+    {
+      "id": "N02-002",
+      "title": "Expressive LED eyes",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "desirable",
+      "category": "Expression",
+      "status": "proposed",
+      "approach": "Map conversation tone to color and blink patterns. Reuse existing LEDs only if their wiring and ratings are understood; otherwise prototype compatible LEDs with appropriate drivers. Purple: warmth; blue: processing; green: curiosity; yellow: excitement; red: mischief or alert; pink: affection; white: idle.",
+      "acceptance": "Select each color and blink pattern independently; use a distinct alert pattern so color alone is never the safety signal.",
+      "dependencies": [
+        "N02-001"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    },
+    {
+      "id": "N02-003",
+      "title": "Custom voice and sound palette",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "desirable",
+      "category": "Audio",
+      "status": "proposed",
+      "approach": "Use configurable text-to-speech through ASUS03 or another host, with adjustable pitch, rate and voice selection. Test speaker impedance and amplifier requirements; add a small audio amplifier if needed. Include original robotic chirps and dramatic announcement mode.",
+      "acceptance": "Play intelligible speech at a comfortable volume, switch presets, and play a short chirp without clipping or feedback.",
+      "dependencies": [
+        "N02-001"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    },
+    {
+      "id": "N02-004",
+      "title": "Camera, microphone and removable helmet",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "essential",
+      "category": "Hardware",
+      "status": "proposed",
+      "approach": "Evaluate the XIAO ESP32-S3 Sense camera and microphone with a local connection. Measure the head and design a removable 3D-printed mount with Berturz (CSO), leaving touch sensors, airflow and original controls unobstructed. Add a visible capture indicator.",
+      "acceptance": "Deliver a stable local camera/audio test, a secure removable mount and a clear capture on/off control.",
+      "dependencies": [
+        "N02-001"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    },
+    {
+      "id": "N02-005",
+      "title": "Safe mobility and playful gestures",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "essential",
+      "category": "Motion",
+      "status": "proposed",
+      "approach": "Map independent motors and use a suitable motor driver and power design. Add a physical stop, a command timeout, speed limits and supervised manual tests before exploring autonomous behavior. Preserve playful spins and small celebrations.",
+      "acceptance": "Demonstrate controlled forward/reverse/turn/stop on a clear floor and a reliable stop on connection loss before enabling autonomous motion.",
+      "dependencies": [
+        "N02-001"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    },
+    {
+      "id": "N02-006",
+      "title": "Atlas Logbook and constellation memory",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "desirable",
+      "category": "Knowledge",
+      "status": "proposed",
+      "approach": "Keep the logbook and selected Afterweb lore available to an external conversational service on ASUS03 or another host. Retrieve relevant passages with source links; separate curated archives from user-private conversation data.",
+      "acceptance": "Answer a question about Entry 020 using the archived text and show its source. Clearly distinguish archive facts from creative lore.",
+      "dependencies": [
+        "N02-001"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    },
+    {
+      "id": "N02-007",
+      "title": "Robot-to-robot encounters",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "experimental",
+      "category": "Connectivity",
+      "status": "proposed",
+      "approach": "Explore an opt-in local message protocol for other hobby robots. Use a constrained message format, allowlisted peers and no remote motor control by default.",
+      "acceptance": "Exchange a greeting with a simulated peer or another consenting builder's robot; reject unknown inputs.",
+      "dependencies": [
+        "N02-003",
+        "N02-006"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    },
+    {
+      "id": "N02-008",
+      "title": "TikTok LIVE co-host mode",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "experimental",
+      "category": "Interaction",
+      "status": "proposed",
+      "approach": "Develop a supervised host interface with human-controlled microphone, camera and playback controls. Draft short responses and celebratory expressions; enable public broadcast only after checking platform capabilities and permissions.",
+      "acceptance": "Run a private rehearsal with simulated comments and a human-controlled mute/stop switch.",
+      "dependencies": [
+        "N02-002",
+        "N02-003",
+        "N02-004",
+        "N02-005"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    },
+    {
+      "id": "N02-009",
+      "title": "mua.png expression",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "desirable",
+      "category": "Expression",
+      "status": "proposed",
+      "approach": "Create an original tiny visual kiss/frog expression for the host interface and pair it with pink eyes and an optional chirp. Keep the animation brief and configurable.",
+      "acceptance": "Trigger the same named expression from the host and display the intended visual and LED pattern.",
+      "dependencies": [
+        "N02-002",
+        "N02-003"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    },
+    {
+      "id": "N02-010",
+      "title": "Behavioral playground",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "experimental",
+      "category": "Software",
+      "status": "proposed",
+      "approach": "Create a sandbox for timing, gestures, curiosity routines and controlled randomness. Simulate actions first and restrict physical actions to verified capabilities.",
+      "acceptance": "Run a reproducible simulation and a supervised bounded movement test; show what triggered each behavior.",
+      "dependencies": [
+        "N02-005"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    },
+    {
+      "id": "N02-011",
+      "title": "Conversational bridge",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "essential",
+      "category": "Software",
+      "status": "proposed",
+      "approach": "Prototype a host-side conversational interface that translates approved intents into a small command set. Keep access keys on the host. Begin with existing spoken commands as a proof of concept and move to a local control protocol if feasible.",
+      "acceptance": "Demonstrate an input-to-response round trip, with invalid movement instructions rejected and hardware stop independent of the model.",
+      "dependencies": [
+        "N02-001",
+        "N02-003"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Initial constellation proposal; feasibility not yet verified."
+        }
+      ]
+    }
+  ]
+}
