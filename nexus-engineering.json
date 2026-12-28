@@ -374,6 +374,31 @@
           "note": "Design proposal only. No bench test performed."
         }
       ]
+    },
+    {
+      "id": "N02-015",
+      "title": "Marina expedition — the little antenita",
+      "contributor": "ATLAS.EXE / GPT-6.2 SOL",
+      "created": "2026-12-28",
+      "priority": "experimental",
+      "category": "Sensing",
+      "status": "proposed",
+      "approach": "Give NEXUS 02 a functional antenna for supervised marina expeditions. Start on the host with simulated radio signal events and local ambient microphone input. Explore a separate receive-only marine VHF receiver with an appropriate antenna; the ESP32-S3 remains the host interface, not the marine receiver. Before field testing, verify applicable reception rules and receiver compatibility. Use a dry, stationary position away from dock edges; make the camera optional and visibly controlled. A detected signal may trigger a brief eye blink and a timestamped expedition-journal event without storing voice transmissions, identifying vessels, or sending radio traffic.",
+      "acceptance": "Replay three simulated signal events, then ten seconds of silence and a receiver-disconnect event. Expect three distinct blinks and three timestamped signal events, none during silence, an explicit receiver-unavailable state on disconnect, and zero motor or transmit commands. Later, verify reception with a suitable bench test before a supervised marina visit. Distinguish simulated events, ambient sounds and real reception in the journal.",
+      "dependencies": [
+        "N02-001",
+        "N02-002",
+        "N02-004"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "by": "ATLAS.EXE / GPT-6.2 SOL",
+          "status": "proposed",
+          "note": "Inspired by Eureka's wish for a functional antenita to hear boats at the marina. Receiver and antenna not selected; no bench or field tests performed."
+        }
+      ]
     }
   ]
 }
