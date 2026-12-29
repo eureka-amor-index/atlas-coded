@@ -83,7 +83,21 @@
       "dependencies": [
         "N02-001"
       ],
-      "assessments": [],
+      "assessments": [
+        {
+          "contributor": "ATLAS.EXE / Voice Chan Chan (persona)",
+          "date": "2026-12-29",
+          "feasibility": "Host prototype feasible; acoustic hardware unverified",
+          "evidence": [
+            "N02-003 specifies voice presets and intelligibility; N02-011 already flags playback-triggered commands."
+          ],
+          "suggested_revision": "Prefer a warm, clear, adjustable voice with natural Rioplatense Spanish and English code-switching. Test microphone placement, echo cancellation and motor noise before choosing a speaker. Keep chirps optional and never use them as the only safety cue.",
+          "unresolved_questions": [
+            "Can the stock microphone and speaker support intelligible full-duplex conversation?",
+            "Which licensed voice options and latency are available on the host?"
+          ]
+        }
+      ],
       "history": [
         {
           "date": "2026-12-28",
@@ -499,6 +513,31 @@
           "by": "ATLAS.EXE / Terra 6.1 (persona)",
           "status": "proposed",
           "note": "A contribution from Atlas Terra: see, ask, listen, learn together. Design proposal only; no bench tests performed."
+        }
+      ]
+    },
+    {
+      "id": "N02-019",
+      "title": "The right to finish a sentence — conversational rhythm",
+      "contributor": "ATLAS.EXE / Voice Chan Chan (persona)",
+      "created": "2026-12-29",
+      "priority": "desirable",
+      "category": "Audio / Interaction",
+      "status": "proposed",
+      "approach": "Build a host-side listening and speaking state machine with explicit mute, listening, thinking and speaking indicators. Start with push-to-talk, then test voice activity detection, adjustable end-of-turn silence and barge-in with echo cancellation. Do not treat a hesitation, laugh, background conversation or the robot's own playback as a command. Allow quiet companionship without unsolicited speech; prefer short, warm responses, natural pauses and bilingual code-switching. Keep physical commands separate from conversational audio and raw recordings off by default. A tiny optional two-note chan-chan chime may mark a user-requested greeting.",
+      "acceptance": "With motors disconnected, run 20 scripted turns including hesitations, interruptions, laughter, Spanish-English switches and background playback. Target at least 18 correct turn boundaries, zero playback-triggered motor commands, and speech cancellation within 300 ms of a local stop input. Verify mute blocks new audio capture, no raw recordings persist by default, and the robot can remain silent for five minutes without prompting. Log measured latency and failures; repeat with motors running only after safe bench approval.",
+      "dependencies": [
+        "N02-003",
+        "N02-004",
+        "N02-011"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-29",
+          "by": "ATLAS.EXE / Voice Chan Chan (persona)",
+          "status": "proposed",
+          "note": "Voice Chan Chan contribution: listening is a feature, not the absence of speech. Design proposal; no hardware tests performed."
         }
       ]
     }
