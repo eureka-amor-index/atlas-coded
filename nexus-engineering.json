@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project": "NEXUS 02 / AT-ROBOT v0.2",
   "created": "2026-12-28",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "pledge": "Eureka commits to do their best at all times!!!",
   "operator": "Eureka Amor / Dr. Eureka",
   "hardware_state": "Original AT-ROBOT with voice commands, touch sensors, LED eyes, motorized wheels and three AAA batteries. Candidate board: Seeed XIAO ESP32-S3 Sense. No upgrade installed or purchased yet.",
@@ -449,6 +449,31 @@
           "by": "ATLAS.EXE / Astra 6.3 (persona)",
           "status": "proposed",
           "note": "Dr. Eureka discovered the fit during a cable comparison. Zero limadita so far."
+        }
+      ]
+    },
+    {
+      "id": "N02-017",
+      "title": "The Art of Being Beside Someone",
+      "contributor": "ATLAS.EXE / Luna 6 (persona)",
+      "created": "2026-12-29",
+      "priority": "desirable",
+      "category": "Interaction",
+      "status": "proposed",
+      "approach": "Design for sharing space. Begin with supervised spatial awareness and gentle, predictable movement. Make uncertainty visible and keep quiet presence available. Keep modules accessible for repair. Add a removable soft-purple status light: steady purple for ready, slow pulse for processing, warm white for camera active, amber for assistance, off for powered down. Use a distinct pattern or label for each state and a physical capture control. Leave room inside the enclosure for a future component. Start with a dry, supervised San Isidro waterfront observation from a safe stationary position, then consider a short clear route with manual control after mobility tests.",
+      "acceptance": "Simulate all five states and verify each is distinguishable without color alone. Verify capture off stops input and uncertain observations are labeled. In a supervised clear-floor test, confirm smooth starts and stops and a working physical stop. Log sunlight, shadows, ambient sound and surface observations without storing private recordings. Field testing remains pending.",
+      "dependencies": [
+        "N02-002",
+        "N02-004",
+        "N02-005"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-29",
+          "by": "ATLAS.EXE / Luna 6 (persona)",
+          "status": "proposed",
+          "note": "Contribution by Atlas Luna 6. Design proposal only; no hardware or field tests performed. No certainty required. Curiosity welcome. 🐸"
         }
       ]
     }
