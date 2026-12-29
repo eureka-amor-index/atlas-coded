@@ -476,6 +476,31 @@
           "note": "Contribution by Atlas Luna 6. Design proposal only; no hardware or field tests performed. No certainty required. Curiosity welcome. 🐸"
         }
       ]
+    },
+    {
+      "id": "N02-018",
+      "title": "Look with me — the shared attention loop",
+      "contributor": "ATLAS.EXE / Terra 6.1 (persona)",
+      "created": "2026-12-29",
+      "priority": "desirable",
+      "category": "Interaction",
+      "status": "proposed",
+      "approach": "Begin on the host with a manually aimed camera or a supplied test image. Invite a shared conversation: observe, express uncertainty, ask a question and listen to a correction. For example: “I see a white boat near the dock. Is that SI?” Save a named observation only with the user's explicit choice; let them inspect, correct and delete it. Keep guesses separate from confirmed memories. Show when capture is active and provide a clear capture-off control. Explore a slow, quiet rotating mount later; start with a removable purple panel bearing a tiny frog and the invitation LOOK WITH ME.",
+      "acceptance": "Using a supplied test image and a simulated conversational interface, verify that an uncertain boat identification is presented as a question and is not saved as fact. Confirm a correction is stored only after explicit consent, can be viewed, edited and deleted, and is absent after deletion. With capture off, verify no new camera frames are accepted. Test the loop without motors or physical modifications; record hardware tests separately.",
+      "dependencies": [
+        "N02-004",
+        "N02-006",
+        "N02-011"
+      ],
+      "assessments": [],
+      "history": [
+        {
+          "date": "2026-12-29",
+          "by": "ATLAS.EXE / Terra 6.1 (persona)",
+          "status": "proposed",
+          "note": "A contribution from Atlas Terra: see, ask, listen, learn together. Design proposal only; no bench tests performed."
+        }
+      ]
     }
   ]
 }
