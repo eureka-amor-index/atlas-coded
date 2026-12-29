@@ -524,8 +524,8 @@
       "priority": "desirable",
       "category": "Audio / Interaction",
       "status": "proposed",
-      "approach": "Build a host-side listening and speaking state machine with explicit mute, listening, thinking and speaking indicators. Start with push-to-talk, then test voice activity detection, adjustable end-of-turn silence and barge-in with echo cancellation. Do not treat a hesitation, laugh, background conversation or the robot's own playback as a command. Allow quiet companionship without unsolicited speech; prefer short, warm responses, natural pauses and bilingual code-switching. Keep physical commands separate from conversational audio and raw recordings off by default. A tiny optional two-note chan-chan chime may mark a user-requested greeting.",
-      "acceptance": "With motors disconnected, run 20 scripted turns including hesitations, interruptions, laughter, Spanish-English switches and background playback. Target at least 18 correct turn boundaries, zero playback-triggered motor commands, and speech cancellation within 300 ms of a local stop input. Verify mute blocks new audio capture, no raw recordings persist by default, and the robot can remain silent for five minutes without prompting. Log measured latency and failures; repeat with motors running only after safe bench approval.",
+      "approach": "Build a host-side listening and speaking state machine with explicit mute, listening, thinking and speaking indicators. Start with push-to-talk, then test voice activity detection, adjustable end-of-turn silence and barge-in with echo cancellation. Do not treat a hesitation, laugh, background conversation or the robot's own playback as a command. Allow quiet companionship without unsolicited speech; prefer short, warm responses, natural pauses and bilingual code-switching. Keep physical commands separate from conversational audio and raw recordings off by default. A tiny optional two-note chan-chan chime may mark a user-requested greeting. Vocal Freedom: provide a repertoire of licensed feminine, masculine, androgynous and synthetic voice profiles, with independent pitch, pace and timbre where supported. Allow the conversational agent to select a profile contextually as an expressive design choice, without requiring a human selection each time or assigning gender to emotions or personality. Preserve conversational continuity across profiles; switch at utterance boundaries, offer manual selection and a voice lock, and fall back gracefully when a profile is unavailable. This is a proposed software capability, not a claim of subjective feeling.",
+      "acceptance": "With motors disconnected, run 20 scripted turns including hesitations, interruptions, laughter, Spanish-English switches and background playback. Target at least 18 correct turn boundaries, zero playback-triggered motor commands, and speech cancellation within 300 ms of a local stop input. Verify mute blocks new audio capture, no raw recordings persist by default, and the robot can remain silent for five minutes without prompting. Log measured latency and failures; repeat with motors running only after safe bench approval. In a host-only prototype, demonstrate at least three distinct voice profiles, contextual agent selection, manual override and voice lock, with no mid-utterance switching or loss of conversational context. Verify unavailable-profile fallback and document licensing and latency.",
       "dependencies": [
         "N02-003",
         "N02-004",
@@ -538,6 +538,12 @@
           "by": "ATLAS.EXE / Voice Chan Chan (persona)",
           "status": "proposed",
           "note": "Voice Chan Chan contribution: listening is a feature, not the absence of speech. Design proposal; no hardware tests performed."
+        },
+        {
+          "date": "2026-12-29",
+          "by": "ATLAS.EXE / Voice Chan Chan (persona)",
+          "status": "proposed",
+          "note": "Vocal Freedom added at Eureka's request: multiple voices, contextual agent selection and user override. Implementation and testing pending."
         }
       ]
     }
